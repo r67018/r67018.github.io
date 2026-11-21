@@ -17,8 +17,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/iceberg.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://r67018.com/ui/src/css/all.css">
 
   <style>
     :root {
@@ -53,27 +53,9 @@
       }
     }
 
-    html, body, * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
-      min-height: 100vh;
       min-height: 100dvh;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: "JetBrains Mono", monospace;
       overflow-x: hidden;
-    }
-
-    a {
-      color: var(--accent);
-    }
-
-    ::selection {
-      background-color: var(--text);
-      color: var(--bg);
     }
 
     /* 一直線に平らな白い地面（焚き火と同じ % 基準） */
@@ -252,24 +234,6 @@
       list-style-type: "- ";
     }
 
-    .email-copy {
-      appearance: none;
-      background: none;
-      border: none;
-      padding: 0;
-      margin: 0;
-      color: inherit;
-      font: inherit;
-      line-height: inherit;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .email-copy:hover {
-      color: inherit;
-      text-decoration: none;
-    }
-
     /* 画面最下部のカラーパレット出典 */
     .site-credit {
       position: fixed;
@@ -389,112 +353,112 @@
       <!-- 炎（赤とオレンジの3コマ・ピクセルアニメーション） -->
       <g class="flame-frame-1">
         <!-- 外側・赤 -->
-        <rect x="15" y="6" width="1" height="1" fill="#e27878" />
-        <rect x="15" y="7" width="2" height="1" fill="#e27878" />
-        <rect x="14" y="8" width="3" height="1" fill="#e27878" />
-        <rect x="13" y="9" width="5" height="1" fill="#e27878" />
-        <rect x="12" y="10" width="7" height="1" fill="#e27878" />
-        <rect x="12" y="11" width="8" height="1" fill="#e27878" />
+        <rect x="15" y="6" width="1" height="1" fill="var(--iceberg-red)" />
+        <rect x="15" y="7" width="2" height="1" fill="var(--iceberg-red)" />
+        <rect x="14" y="8" width="3" height="1" fill="var(--iceberg-red)" />
+        <rect x="13" y="9" width="5" height="1" fill="var(--iceberg-red)" />
+        <rect x="12" y="10" width="7" height="1" fill="var(--iceberg-red)" />
+        <rect x="12" y="11" width="8" height="1" fill="var(--iceberg-red)" />
         <rect x="10" y="12" width="1" height="1" fill="#c95f5f" />
-        <rect x="11" y="12" width="9" height="1" fill="#e27878" />
-        <rect x="11" y="13" width="9" height="1" fill="#e27878" />
-        <rect x="10" y="14" width="12" height="1" fill="#e27878" />
-        <rect x="10" y="15" width="12" height="1" fill="#e27878" />
-        <rect x="10" y="16" width="12" height="1" fill="#e27878" />
+        <rect x="11" y="12" width="9" height="1" fill="var(--iceberg-red)" />
+        <rect x="11" y="13" width="9" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="14" width="12" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="15" width="12" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="16" width="12" height="1" fill="var(--iceberg-red)" />
         <rect x="11" y="17" width="10" height="1" fill="#c95f5f" />
         <rect x="12" y="18" width="8" height="1" fill="#c95f5f" />
         <rect x="13" y="19" width="6" height="1" fill="#c95f5f" />
         <!-- 内側・オレンジ -->
-        <rect x="15" y="10" width="1" height="1" fill="#e2a478" />
-        <rect x="14" y="11" width="3" height="1" fill="#e2a478" />
-        <rect x="13" y="12" width="5" height="1" fill="#e2a478" />
-        <rect x="13" y="13" width="6" height="1" fill="#e2a478" />
-        <rect x="12" y="14" width="8" height="1" fill="#e2a478" />
-        <rect x="12" y="15" width="8" height="1" fill="#e2a478" />
-        <rect x="12" y="16" width="8" height="1" fill="#e2a478" />
-        <rect x="13" y="17" width="6" height="1" fill="#e2a478" />
-        <rect x="14" y="18" width="4" height="1" fill="#e2a478" />
+        <rect x="15" y="10" width="1" height="1" fill="var(--iceberg-orange)" />
+        <rect x="14" y="11" width="3" height="1" fill="var(--iceberg-orange)" />
+        <rect x="13" y="12" width="5" height="1" fill="var(--iceberg-orange)" />
+        <rect x="13" y="13" width="6" height="1" fill="var(--iceberg-orange)" />
+        <rect x="12" y="14" width="8" height="1" fill="var(--iceberg-orange)" />
+        <rect x="12" y="15" width="8" height="1" fill="var(--iceberg-orange)" />
+        <rect x="12" y="16" width="8" height="1" fill="var(--iceberg-orange)" />
+        <rect x="13" y="17" width="6" height="1" fill="var(--iceberg-orange)" />
+        <rect x="14" y="18" width="4" height="1" fill="var(--iceberg-orange)" />
         <!-- 中心・明オレンジ -->
         <rect x="15" y="14" width="2" height="1" fill="#efc092" />
         <rect x="14" y="15" width="4" height="2" fill="#efc092" />
         <rect x="15" y="17" width="2" height="1" fill="#efc092" />
         <!-- 控えめな火の粉ドット -->
-        <rect x="19" y="6" width="1" height="1" fill="#e2a478" />
+        <rect x="19" y="6" width="1" height="1" fill="var(--iceberg-orange)" />
       </g>
 
       <g class="flame-frame-2">
         <!-- 外側・赤 -->
-        <rect x="16" y="5" width="1" height="1" fill="#e27878" />
-        <rect x="15" y="6" width="2" height="1" fill="#e27878" />
-        <rect x="15" y="7" width="3" height="1" fill="#e27878" />
-        <rect x="14" y="8" width="4" height="1" fill="#e27878" />
-        <rect x="13" y="9" width="6" height="1" fill="#e27878" />
+        <rect x="16" y="5" width="1" height="1" fill="var(--iceberg-red)" />
+        <rect x="15" y="6" width="2" height="1" fill="var(--iceberg-red)" />
+        <rect x="15" y="7" width="3" height="1" fill="var(--iceberg-red)" />
+        <rect x="14" y="8" width="4" height="1" fill="var(--iceberg-red)" />
+        <rect x="13" y="9" width="6" height="1" fill="var(--iceberg-red)" />
         <rect x="11" y="10" width="1" height="1" fill="#c95f5f" />
-        <rect x="13" y="10" width="7" height="1" fill="#e27878" />
-        <rect x="11" y="11" width="9" height="1" fill="#e27878" />
-        <rect x="11" y="12" width="9" height="1" fill="#e27878" />
-        <rect x="11" y="13" width="10" height="1" fill="#e27878" />
-        <rect x="10" y="14" width="12" height="1" fill="#e27878" />
-        <rect x="10" y="15" width="12" height="1" fill="#e27878" />
-        <rect x="10" y="16" width="12" height="1" fill="#e27878" />
+        <rect x="13" y="10" width="7" height="1" fill="var(--iceberg-red)" />
+        <rect x="11" y="11" width="9" height="1" fill="var(--iceberg-red)" />
+        <rect x="11" y="12" width="9" height="1" fill="var(--iceberg-red)" />
+        <rect x="11" y="13" width="10" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="14" width="12" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="15" width="12" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="16" width="12" height="1" fill="var(--iceberg-red)" />
         <rect x="11" y="17" width="10" height="1" fill="#c95f5f" />
         <rect x="12" y="18" width="8" height="1" fill="#c95f5f" />
         <rect x="13" y="19" width="6" height="1" fill="#c95f5f" />
         <!-- 内側・オレンジ -->
-        <rect x="15" y="9" width="1" height="1" fill="#e2a478" />
-        <rect x="15" y="10" width="2" height="1" fill="#e2a478" />
-        <rect x="14" y="11" width="4" height="1" fill="#e2a478" />
-        <rect x="13" y="12" width="6" height="2" fill="#e2a478" />
-        <rect x="12" y="14" width="8" height="3" fill="#e2a478" />
-        <rect x="13" y="17" width="6" height="1" fill="#e2a478" />
-        <rect x="14" y="18" width="4" height="1" fill="#e2a478" />
+        <rect x="15" y="9" width="1" height="1" fill="var(--iceberg-orange)" />
+        <rect x="15" y="10" width="2" height="1" fill="var(--iceberg-orange)" />
+        <rect x="14" y="11" width="4" height="1" fill="var(--iceberg-orange)" />
+        <rect x="13" y="12" width="6" height="2" fill="var(--iceberg-orange)" />
+        <rect x="12" y="14" width="8" height="3" fill="var(--iceberg-orange)" />
+        <rect x="13" y="17" width="6" height="1" fill="var(--iceberg-orange)" />
+        <rect x="14" y="18" width="4" height="1" fill="var(--iceberg-orange)" />
         <!-- 中心・明オレンジ -->
         <rect x="15" y="13" width="1" height="1" fill="#efc092" />
         <rect x="14" y="14" width="3" height="1" fill="#efc092" />
         <rect x="14" y="15" width="4" height="2" fill="#efc092" />
         <rect x="15" y="17" width="2" height="1" fill="#efc092" />
         <!-- 控えめな火の粉ドット -->
-        <rect x="12" y="6" width="1" height="1" fill="#e27878" />
-        <rect x="20" y="4" width="1" height="1" fill="#e2a478" />
+        <rect x="12" y="6" width="1" height="1" fill="var(--iceberg-red)" />
+        <rect x="20" y="4" width="1" height="1" fill="var(--iceberg-orange)" />
       </g>
 
       <g class="flame-frame-3">
         <!-- 外側・赤 -->
-        <rect x="14" y="6" width="1" height="1" fill="#e27878" />
-        <rect x="14" y="7" width="2" height="1" fill="#e27878" />
-        <rect x="13" y="8" width="4" height="1" fill="#e27878" />
-        <rect x="13" y="9" width="5" height="1" fill="#e27878" />
-        <rect x="12" y="10" width="7" height="1" fill="#e27878" />
+        <rect x="14" y="6" width="1" height="1" fill="var(--iceberg-red)" />
+        <rect x="14" y="7" width="2" height="1" fill="var(--iceberg-red)" />
+        <rect x="13" y="8" width="4" height="1" fill="var(--iceberg-red)" />
+        <rect x="13" y="9" width="5" height="1" fill="var(--iceberg-red)" />
+        <rect x="12" y="10" width="7" height="1" fill="var(--iceberg-red)" />
         <rect x="20" y="10" width="1" height="1" fill="#c95f5f" />
-        <rect x="11" y="11" width="10" height="1" fill="#e27878" />
-        <rect x="11" y="12" width="9" height="1" fill="#e27878" />
-        <rect x="10" y="13" width="11" height="1" fill="#e27878" />
-        <rect x="10" y="14" width="12" height="1" fill="#e27878" />
-        <rect x="10" y="15" width="12" height="1" fill="#e27878" />
-        <rect x="10" y="16" width="12" height="1" fill="#e27878" />
+        <rect x="11" y="11" width="10" height="1" fill="var(--iceberg-red)" />
+        <rect x="11" y="12" width="9" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="13" width="11" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="14" width="12" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="15" width="12" height="1" fill="var(--iceberg-red)" />
+        <rect x="10" y="16" width="12" height="1" fill="var(--iceberg-red)" />
         <rect x="11" y="17" width="10" height="1" fill="#c95f5f" />
         <rect x="12" y="18" width="8" height="1" fill="#c95f5f" />
         <rect x="13" y="19" width="6" height="1" fill="#c95f5f" />
         <!-- 内側・オレンジ -->
-        <rect x="14" y="10" width="2" height="1" fill="#e2a478" />
-        <rect x="13" y="11" width="4" height="1" fill="#e2a478" />
-        <rect x="13" y="12" width="5" height="1" fill="#e2a478" />
-        <rect x="12" y="13" width="7" height="1" fill="#e2a478" />
-        <rect x="12" y="14" width="8" height="3" fill="#e2a478" />
-        <rect x="13" y="17" width="6" height="1" fill="#e2a478" />
-        <rect x="14" y="18" width="4" height="1" fill="#e2a478" />
+        <rect x="14" y="10" width="2" height="1" fill="var(--iceberg-orange)" />
+        <rect x="13" y="11" width="4" height="1" fill="var(--iceberg-orange)" />
+        <rect x="13" y="12" width="5" height="1" fill="var(--iceberg-orange)" />
+        <rect x="12" y="13" width="7" height="1" fill="var(--iceberg-orange)" />
+        <rect x="12" y="14" width="8" height="3" fill="var(--iceberg-orange)" />
+        <rect x="13" y="17" width="6" height="1" fill="var(--iceberg-orange)" />
+        <rect x="14" y="18" width="4" height="1" fill="var(--iceberg-orange)" />
         <!-- 中心・明オレンジ -->
         <rect x="14" y="14" width="3" height="1" fill="#efc092" />
         <rect x="14" y="15" width="4" height="2" fill="#efc092" />
         <rect x="15" y="17" width="2" height="1" fill="#efc092" />
         <!-- 控えめな火の粉ドット -->
-        <rect x="21" y="7" width="1" height="1" fill="#e2a478" />
+        <rect x="21" y="7" width="1" height="1" fill="var(--iceberg-orange)" />
       </g>
 
       <!-- 薪の間の熾火（おきび）ドット -->
-      <rect x="14" y="19" width="1" height="1" fill="#e2a478" />
+      <rect x="14" y="19" width="1" height="1" fill="var(--iceberg-orange)" />
       <rect x="15" y="19" width="2" height="1" fill="#efc092" />
-      <rect x="17" y="19" width="1" height="1" fill="#e27878" />
+      <rect x="17" y="19" width="1" height="1" fill="var(--iceberg-red)" />
 
       <!-- 左斜めの太い薪 -->
       <rect x="5" y="20" width="2" height="3" fill="#ad7e63" />
@@ -599,7 +563,9 @@
     Colors from <a href="https://cocopon.me/works/iceberg/">Iceberg</a> by cocopon
   </footer>
 
-  <script>
+  <script type="module">
+    import { bindCopyButton } from "https://r67018.com/ui/src/js/index.js";
+
     const bioFlip = document.getElementById("bio-flip");
     bioFlip.addEventListener("click", () => {
       const flipped = bioFlip.classList.toggle("is-flipped");
@@ -614,52 +580,16 @@
     const emailItem = document.getElementById("x");
     const emailBtn = document.createElement("button");
     emailBtn.type = "button";
-    emailBtn.className = "email-copy";
+    emailBtn.className = "btn-plain";
     emailBtn.setAttribute("aria-label", "Copy email address");
     emailBtn.textContent = displayEmail;
     emailItem.appendChild(emailBtn);
 
-    let emailResetTimer = null;
-
-    function fallbackCopyEmail(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(textarea);
-      if (!ok) {
-        throw new Error("Copy command failed");
-      }
-    }
-
-    function showEmailCopied() {
-      emailBtn.textContent = "Copied!";
-      clearTimeout(emailResetTimer);
-      emailResetTimer = setTimeout(() => {
-        emailBtn.textContent = displayEmail;
-      }, 1500);
-    }
-
-    emailBtn.addEventListener("click", async () => {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(actualEmail);
-        } else {
-          fallbackCopyEmail(actualEmail);
-        }
-        showEmailCopied();
-      } catch {
-        try {
-          fallbackCopyEmail(actualEmail);
-          showEmailCopied();
-        } catch {
-          // 失敗時は表示を変えない
-        }
-      }
+    bindCopyButton(emailBtn, () => actualEmail, {
+      copyLabel: displayEmail,
+      copiedLabel: "Copied!",
+      copiedClass: "",
+      resetMs: 1500
     });
   </script>
   <script src="./assets/js/snow.js" defer></script>

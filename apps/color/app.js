@@ -1,3 +1,10 @@
+import { normalizeHue, hslToHex, parseHex, hexToHsl } from "./color-math.js";
+import {
+  bindRadioGroup,
+  copyToClipboard,
+  createToaster
+} from "https://r67018.com/ui/src/js/index.js";
+
 // 配色の色相差。テトラードは 90° の正方形、ペンタードは 72° の正五角形、ヘクサードは 60° の正六角形。
 const INITIAL_SAT = 100;
 const INITIAL_LIT = 50;
@@ -94,12 +101,12 @@ const satReset = document.getElementById("sat-reset");
 const litReset = document.getElementById("lit-reset");
 const hexInput = document.getElementById("hex");
 const swatches = document.getElementById("swatches");
-const toast = document.getElementById("toast");
+
+const toaster = createToaster({ duration: 1800 });
 
 let dragging = false;
 let copiedHex = null;
 let copiedTimer = 0;
-let toastTimer = 0;
 
 function formatNum(n) {
   const rounded = Math.round(n * 10) / 10;
@@ -172,7 +179,7 @@ function renderSwatches(colors) {
     if (copiedHex === color.hex) btn.classList.add("copied");
 
     const chip = document.createElement("span");
-    chip.className = "chip";
+    chip.className = "swatch-chip";
     chip.style.backgroundColor = color.hex;
 
     const body = document.createElement("span");
@@ -220,6 +227,25 @@ function renderAngleReadout(colors) {
   }
 }
 
+const schemeRadio = bindRadioGroup(schemeButtons, {
+  itemSelector: ".pill-btn",
+  getValue: (el) => el.dataset.scheme,
+  onChange(scheme) {
+    if (!SCHEMES[scheme]) return;
+    state.scheme = scheme;
+    render();
+  },
+});
+
+function setHexValidity(invalid) {
+  hexInput.classList.toggle("is-invalid", invalid);
+  if (invalid) {
+    hexInput.setAttribute("aria-invalid", "true");
+  } else {
+    hexInput.removeAttribute("aria-invalid");
+  }
+}
+
 function render({ keepHex = false } = {}) {
   const colors = currentColors();
   const main = colors.find((c) => c.offset === 0);
@@ -230,10 +256,7 @@ function render({ keepHex = false } = {}) {
   renderAngleReadout(colors);
 
   schemeNote.textContent = SCHEMES[state.scheme].note;
-  schemeButtons.querySelectorAll("button").forEach((btn) => {
-    const on = btn.dataset.scheme === state.scheme;
-    btn.setAttribute("aria-checked", on ? "true" : "false");
-  });
+  schemeRadio.setValue(state.scheme, { silent: true });
 
   const satText = String(Math.round(state.sat));
   const litText = String(Math.round(state.lit));
@@ -244,11 +267,11 @@ function render({ keepHex = false } = {}) {
 
   const satTrack = `linear-gradient(to right, hsl(${state.hue}, 0%, ${state.lit}%), hsl(${state.hue}, 100%, ${state.lit}%))`;
   const litTrack = `linear-gradient(to right, hsl(${state.hue}, ${state.sat}%, 0%), hsl(${state.hue}, ${state.sat}%, 50%), hsl(${state.hue}, ${state.sat}%, 100%))`;
-  satInput.style.setProperty("--track", satTrack);
-  litInput.style.setProperty("--track", litTrack);
+  satInput.style.setProperty("--range-track", satTrack);
+  litInput.style.setProperty("--range-track", litTrack);
 
   if (!keepHex) hexInput.value = main.hex;
-  hexInput.classList.remove("invalid");
+  setHexValidity(false);
 
   wheel.setAttribute("aria-valuenow", String(Math.round(state.hue)));
   wheel.setAttribute("aria-valuetext", `色相 ${formatHueText(state.hue).trim()}度`);
@@ -295,29 +318,6 @@ wheel.addEventListener("keydown", (e) => {
   render();
 });
 
-schemeButtons.addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-scheme]");
-  if (!btn || !SCHEMES[btn.dataset.scheme]) return;
-  state.scheme = btn.dataset.scheme;
-  render();
-});
-
-schemeButtons.addEventListener("keydown", (e) => {
-  const buttons = [...schemeButtons.querySelectorAll("button")];
-  const index = buttons.indexOf(document.activeElement);
-  if (index < 0) return;
-  let next = -1;
-  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (index + 1) % buttons.length;
-  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-    next = (index - 1 + buttons.length) % buttons.length;
-  }
-  if (next < 0) return;
-  e.preventDefault();
-  buttons[next].focus();
-  state.scheme = buttons[next].dataset.scheme;
-  render();
-});
-
 satInput.addEventListener("input", () => {
   state.sat = Number(satInput.value);
   render();
@@ -343,7 +343,7 @@ hexInput.addEventListener("input", () => {
   if (!parsed) {
     const raw = hexInput.value.trim().replace(/^#/, "");
     const stillTyping = /^[0-9a-fA-F]{0,6}$/.test(raw) && raw.length < 6;
-    hexInput.classList.toggle("invalid", !stillTyping && raw.length > 0);
+    setHexValidity(!stillTyping && raw.length > 0);
     return;
   }
   const hsl = hexToHsl(parsed);
@@ -351,52 +351,20 @@ hexInput.addEventListener("input", () => {
   state.sat = hsl.s;
   state.lit = hsl.l;
   render({ keepHex: true });
-  hexInput.classList.remove("invalid");
 });
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
-}
-
-async function copyText(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch (err) {
-    // 下のフォールバックへ
-  }
-  try {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.left = "-9999px";
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    area.remove();
-    return ok;
-  } catch (err) {
-    return false;
-  }
-}
 
 swatches.addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-hex]");
   if (!btn) return;
   const hex = btn.dataset.hex;
-  const ok = await copyText(hex);
+  const ok = await copyToClipboard(hex);
+  toaster.clear();
   if (!ok) {
-    showToast("コピーできませんでした");
+    toaster.error("コピーできませんでした");
     return;
   }
   copiedHex = hex;
-  showToast(`${hex} をコピーしました`);
+  toaster.success(`${hex} をコピーしました`);
   render();
   clearTimeout(copiedTimer);
   copiedTimer = setTimeout(() => {

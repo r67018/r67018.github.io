@@ -1,9 +1,9 @@
 // 色相は 0° を赤、時計回り。色相環の上（12時）が 0°。
-function normalizeHue(h) {
+export function normalizeHue(h) {
   return ((h % 360) + 360) % 360;
 }
 
-function hslToRgb(h, s, l) {
+export function hslToRgb(h, s, l) {
   const hue = normalizeHue(h);
   const sat = Math.min(100, Math.max(0, s)) / 100;
   const lit = Math.min(100, Math.max(0, l)) / 100;
@@ -17,7 +17,7 @@ function hslToRgb(h, s, l) {
   );
 }
 
-function rgbToHex(r, g, b) {
+export function rgbToHex(r, g, b) {
   return (
     "#" +
     [r, g, b]
@@ -27,12 +27,12 @@ function rgbToHex(r, g, b) {
   );
 }
 
-function hslToHex(h, s, l) {
+export function hslToHex(h, s, l) {
   const [r, g, b] = hslToRgb(h, s, l);
   return rgbToHex(r, g, b);
 }
 
-function parseHex(value) {
+export function parseHex(value) {
   if (typeof value !== "string") return null;
   let v = value.trim();
   if (v.startsWith("#")) v = v.slice(1);
@@ -46,7 +46,7 @@ function parseHex(value) {
   return v.toUpperCase();
 }
 
-function hexToHsl(hex) {
+export function hexToHsl(hex) {
   const raw = parseHex(hex);
   if (!raw) return null;
   const r = parseInt(raw.slice(0, 2), 16) / 255;

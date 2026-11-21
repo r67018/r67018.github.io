@@ -17,153 +17,25 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/iceberg.css">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    body {
-      min-height: 100vh;
-      padding:
-        max(20px, env(safe-area-inset-top))
-        max(20px, env(safe-area-inset-right))
-        max(28px, env(safe-area-inset-bottom))
-        max(20px, env(safe-area-inset-left));
-    }
-
-    ::selection {
-      background: var(--text);
-      color: var(--bg);
-    }
-
-    .page {
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
-    .home {
-      color: var(--accent);
-      font-size: 0.85rem;
-      text-decoration: none;
-    }
-
-    .home:hover {
-      text-decoration: underline;
-    }
-
-    h1 {
-      margin: 14px 0 22px;
-      font-size: 1.6rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .apps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .apps a {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--panel);
-      color: inherit;
-      text-decoration: none;
-      overflow: hidden;
-    }
-
-    .apps a:hover {
-      border-color: var(--accent);
-    }
-
-    .apps a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .apps > li {
-      min-width: 0;
-    }
-
-    .thumb {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--bg-alt);
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.75rem;
-    }
-
-    .thumb:not(:has(img))::before {
-      content: "サムネイル";
-    }
-
-    .thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .text {
-      padding: 14px 16px 16px;
-    }
-
-    .name {
-      display: block;
-      color: var(--accent);
-      font-size: 1rem;
-    }
-
-    @media (min-width: 700px) {
-      .apps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.35rem;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://r67018.com/ui/src/css/all.css">
 </head>
 <body>
-  <div class="page">
-    <a class="home" href="../">← Back</a>
-    <h1>アプリ一覧</h1>
+  <div class="page-container">
+    <header class="page-header">
+      <a class="back-link" href="../">← Back</a>
+      <h1 class="page-title">アプリ一覧</h1>
+    </header>
 
     <!-- 足し方は apps/README.md -->
-    <ul class="apps">
+    <ul class="media-grid">
       <li>
-        <a href="./color/">
-          <span class="thumb">
+        <a class="media-card" href="./color/">
+          <span class="media-card-thumb" data-placeholder="サムネイル">
             <img src="./color/thumbnail.webp" alt="色相環パレットの画面" width="800" height="500" loading="lazy" decoding="async">
           </span>
-          <span class="text">
-            <span class="name">色相環パレット</span>
+          <span class="media-card-body">
+            <span class="media-card-title">色相環パレット</span>
           </span>
         </a>
       </li>
