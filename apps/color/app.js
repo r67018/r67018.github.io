@@ -1,4 +1,4 @@
-import { normalizeHue, hslToHex, parseHex, hexToHsl } from "./color-math.js";
+import { normalizeHue, hslToHex, parseHex, hexToHsl } from "./color-math.js?v=0.2.0";
 import { bindRadioGroup } from "https://r67018.com/ui/src/js/tabs.js?v=0.2.0";
 import { copyToClipboard } from "https://r67018.com/ui/src/js/clipboard.js?v=0.2.0";
 import { createToaster } from "https://r67018.com/ui/src/js/toast.js?v=0.2.0";
