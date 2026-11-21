@@ -1,9 +1,7 @@
 import { normalizeHue, hslToHex, parseHex, hexToHsl } from "./color-math.js";
-import {
-  bindRadioGroup,
-  copyToClipboard,
-  createToaster
-} from "https://r67018.com/ui/src/js/index.js";
+import { bindRadioGroup } from "https://r67018.com/ui/src/js/tabs.js?v=0.2.0";
+import { copyToClipboard } from "https://r67018.com/ui/src/js/clipboard.js?v=0.2.0";
+import { createToaster } from "https://r67018.com/ui/src/js/toast.js?v=0.2.0";
 
 // 配色の色相差。テトラードは 90° の正方形、ペンタードは 72° の正五角形、ヘクサードは 60° の正六角形。
 const INITIAL_SAT = 100;
