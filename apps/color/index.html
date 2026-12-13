@@ -22,14 +22,13 @@
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/base.css?v=0.2.0">
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/layout.css?v=0.2.0">
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/components.css?v=0.2.0">
-  <link rel="stylesheet" href="./style.css?v=0.2.0">
+  <link rel="stylesheet" href="./style.css?v=0.3.0">
 </head>
 <body>
   <div class="page-container wide">
     <header class="page-header">
       <a class="back-link" href="../">← Back</a>
       <h1 class="page-title">色相環パレット</h1>
-      <p class="page-subtitle">メインカラーを選ぶと、ルールに沿った色を並べます。色相環で色相、バーで彩度と明度を変えられます。</p>
     </header>
 
     <div id="schemes" class="pill-group schemes" role="radiogroup" aria-label="配色の種類">
@@ -43,7 +42,7 @@
     </div>
 
     <div class="layout">
-      <div class="wheel-col">
+      <div class="surface wheel-col">
         <div
           id="wheel"
           class="wheel"
@@ -60,16 +59,15 @@
         </div>
       </div>
 
-      <div class="controls">
-        <p id="scheme-note" class="note"></p>
-        <p id="angle-readout" class="panel readout"></p>
+      <div class="surface controls">
+        <p id="angle-readout" class="readout"></p>
 
         <div class="range-field">
           <div class="range-header">
             <label for="sat">彩度</label>
             <span class="range-meta">
               <span id="sat-val">100%</span>
-              <button type="button" class="btn btn-sm btn-outline btn-pill" id="sat-reset">リセット</button>
+              <button type="button" class="btn btn-sm btn-pill surface-btn" id="sat-reset">リセット</button>
             </span>
           </div>
           <input id="sat" class="range-input" type="range" min="0" max="100" step="1" value="100" aria-label="彩度">
@@ -80,7 +78,7 @@
             <label for="lit">明度</label>
             <span class="range-meta">
               <span id="lit-val">50%</span>
-              <button type="button" class="btn btn-sm btn-outline btn-pill" id="lit-reset">リセット</button>
+              <button type="button" class="btn btn-sm btn-pill surface-btn" id="lit-reset">リセット</button>
             </span>
           </div>
           <input id="lit" class="range-input" type="range" min="0" max="100" step="1" value="50" aria-label="明度">
@@ -88,7 +86,7 @@
 
         <div class="field hex-field">
           <label for="hex">HEX</label>
-          <input id="hex" class="text-input bordered mono" type="text" inputmode="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="7" value="#0080FF">
+          <input id="hex" class="text-input mono" type="text" inputmode="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="7" value="#0080FF">
         </div>
       </div>
     </div>
@@ -98,6 +96,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=0.2.0"></script>
+  <script type="module" src="./app.js?v=0.3.0"></script>
 </body>
 </html>

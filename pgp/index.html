@@ -22,6 +22,29 @@
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/base.css?v=0.2.0">
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/layout.css?v=0.2.0">
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/components.css?v=0.2.0">
+  <style>
+    .code-box,
+    .code-block {
+      border: none;
+    }
+
+    .section-actions .btn {
+      border: none;
+      background: var(--panel);
+    }
+
+    .section-actions .btn:hover:not(:disabled):not(.disabled) {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+
+    .section-actions .btn.is-success,
+    .section-actions .btn.is-success:hover:not(:disabled):not(.disabled) {
+      border: none;
+      background: var(--panel);
+      color: var(--success);
+    }
+  </style>
 </head>
 <body>
   <div class="page-container narrow">
@@ -39,8 +62,8 @@
       <div class="section-header">
         <h2 class="section-title">Public Key</h2>
         <div class="section-actions">
-          <button type="button" class="btn btn-sm btn-outline" id="copy-key-btn">Copy</button>
-          <a class="btn btn-sm btn-outline" href="./publickey.asc" download="ryosei-goto-pgp.asc">Download</a>
+          <button type="button" class="btn btn-sm" id="copy-key-btn">Copy</button>
+          <a class="btn btn-sm" href="./publickey.asc" download="ryosei-goto-pgp.asc">Download</a>
         </div>
       </div>
       <pre class="code-block"><code id="pgp-key">-----BEGIN PGP PUBLIC KEY BLOCK-----

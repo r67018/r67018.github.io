@@ -1,3 +1,24 @@
+.surface {
+  padding: 18px 20px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.btn {
+  border: none;
+}
+
+.surface-btn {
+  border: none;
+  background: var(--bg-input);
+}
+
+.surface-btn:hover:not(:disabled):not(.disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
 .schemes {
   margin-bottom: 18px;
 }
@@ -10,25 +31,44 @@
 
 .schemes .pill-btn {
   min-height: 44px;
+  border: none;
+  background: var(--panel);
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.schemes .pill-btn:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.schemes .pill-btn.active,
+.schemes .pill-btn[aria-checked="true"],
+.schemes .pill-btn.active:hover:not(:disabled),
+.schemes .pill-btn[aria-checked="true"]:hover:not(:disabled) {
+  border: none;
+  background: var(--accent);
+  color: var(--bg-input);
+  font-weight: 700;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
-  gap: 28px 36px;
-  align-items: center;
+  grid-template-columns: minmax(280px, 396px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
 }
 
 .wheel-col {
   display: grid;
-  justify-items: center;
-  gap: 10px;
+  place-items: center;
+  padding: 22px;
 }
 
 .wheel {
   --marker-reach: 40.6;
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 340px);
   aspect-ratio: 1;
   touch-action: none;
   cursor: crosshair;
@@ -63,7 +103,6 @@
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .markers {
@@ -74,49 +113,60 @@
 
 .marker {
   position: absolute;
+  display: grid;
+  place-items: center;
   width: 16px;
   height: 16px;
+  border: none;
   border-radius: 50%;
-  border: 2px solid var(--text-secondary);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  background: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
   transform: translate(-50%, -50%);
+}
+
+.marker::after {
+  content: "";
+  width: 62.5%;
+  height: 62.5%;
+  border-radius: 50%;
+  background: var(--marker-color, transparent);
 }
 
 .marker.main {
   width: 22px;
   height: 22px;
-  border-width: 3px;
   z-index: 1;
+}
+
+.marker.main::after {
+  width: 64%;
+  height: 64%;
 }
 
 .controls {
   display: grid;
-  gap: 16px;
+  align-content: center;
+  gap: 18px;
   min-width: 0;
   container-type: inline-size;
 }
 
-.note,
 .readout {
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.6;
-}
-
-.note {
-  color: var(--text-muted);
-  /* 配色によって説明の行数が変わっても、色相環が上下にずれないようにする */
-  min-height: 2lh;
-}
-
-.readout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(3, 1.6em);
   align-items: center;
   column-gap: 12px;
-  height: calc(3 * 1.6em + 22px);
-  padding: 10px 12px;
+  height: calc(3 * 1.6em + 20px);
+  padding: 10px 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   overflow: hidden;
 }
@@ -126,20 +176,42 @@
   white-space: nowrap;
 }
 
-/* 説明がどの配色でも1行に収まる幅では、余白の行を残さない */
-@container (min-width: 26rem) {
-  .note {
-    min-height: 1lh;
-  }
-}
-
 /* 6色ぶんの枠を最初から確保する。角度や配色が変わっても行数は動かない */
 @container (min-width: 34rem) {
   .readout {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, 1.6em);
-    height: calc(2 * 1.6em + 22px);
+    height: calc(2 * 1.6em + 20px);
   }
+}
+
+.range-input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -5px;
+  border: none;
+  background: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent);
+}
+
+.range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.range-input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent);
+}
+
+.hex-field {
+  gap: 6px;
 }
 
 .hex-field label {
@@ -148,13 +220,29 @@
 
 .hex-field .text-input {
   min-height: 44px;
+  padding: 8px 14px;
+  border: none;
+  background: var(--bg-input);
+  color: var(--text-secondary);
   font-size: 16px;
   letter-spacing: 0.04em;
 }
 
+.hex-field .text-input:focus,
+.hex-field .text-input:focus-visible {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--bg-tertiary) 45%, var(--bg-input));
+}
+
+.hex-field .text-input.is-invalid,
+.hex-field .text-input[aria-invalid="true"] {
+  box-shadow: none;
+  color: var(--danger);
+}
+
 .swatch-frame {
   container-type: inline-size;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .swatches {
@@ -206,18 +294,19 @@
   width: 100%;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: none;
+  border-radius: var(--radius-lg);
   background: var(--panel);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
   container-type: inline-size;
+  transition: background-color 0.15s ease;
 }
 
 .swatch:hover {
-  border-color: var(--accent);
+  background: var(--bg-tertiary);
 }
 
 .swatch:focus-visible {
@@ -226,7 +315,18 @@
 }
 
 .swatch.copied {
-  border-color: var(--accent);
+  background: var(--bg-tertiary);
+}
+
+.swatch.copied .code {
+  color: var(--success);
+}
+
+.swatch:hover .deg,
+.swatch:hover .hsl,
+.swatch.copied .deg,
+.swatch.copied .hsl {
+  color: var(--text-primary);
 }
 
 .swatch-chip {
@@ -237,7 +337,7 @@
 .swatch-body {
   display: grid;
   gap: 3px;
-  padding: 10px 12px 12px;
+  padding: 12px 14px 14px;
 }
 
 .role,
@@ -249,7 +349,8 @@
 }
 
 .role {
-  font-size: min(0.8rem, calc((100cqi - 26px) / 14));
+  color: var(--text-secondary);
+  font-size: min(0.8rem, calc((100cqi - 28px) / 14));
   line-height: 1.4;
   height: 1.4em;
 }
@@ -269,26 +370,43 @@
 /* いちばん長い hsl(359.9, 100%, 100%) が、どのカード幅でも1行に収まる。
    行の高さは固定して、文字の中身でカードの高さが変わらないようにする。 */
 .hsl {
-  font-size: min(0.75rem, calc((100cqi - 26px) / 14));
+  font-size: min(0.75rem, calc((100cqi - 28px) / 14));
   line-height: 1.4;
   height: 1.4em;
 }
 
 .code {
-  font-size: min(1rem, calc((100cqi - 26px) / 8));
+  color: var(--text-secondary);
+  font-size: min(1rem, calc((100cqi - 28px) / 8));
+  font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1.25;
   height: 1.25em;
 }
 
+.toast {
+  border: none;
+  border-left: none;
+  background: var(--panel);
+  color: var(--text-secondary);
+}
+
+.toast.success {
+  color: var(--success);
+}
+
+.toast.error {
+  color: var(--danger);
+}
+
 @media (max-width: 760px) {
   .layout {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .wheel {
-    width: min(100%, 420px);
+    width: min(100%, 360px);
   }
 
   .swatch-chip {

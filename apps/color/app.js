@@ -10,7 +10,6 @@ const INITIAL_LIT = 50;
 const SCHEMES = {
   complementary: {
     label: "補色",
-    note: "メインの反対側です。色相を 180° 回した 1 色を足します。",
     colors: [
       { offset: 0, role: "メイン" },
       { offset: 180, role: "補色" },
@@ -18,7 +17,6 @@ const SCHEMES = {
   },
   analogous: {
     label: "類似色",
-    note: "色相環で隣り合う色です。メインの前後 30° を足します。",
     colors: [
       { offset: -30, role: "類似 −30°" },
       { offset: 0, role: "メイン" },
@@ -27,7 +25,6 @@ const SCHEMES = {
   },
   split: {
     label: "分割補色",
-    note: "補色の両脇です。メインから +150° と +210° の 2 色を足します。",
     colors: [
       { offset: 0, role: "メイン" },
       { offset: 150, role: "分割補色 +150°" },
@@ -36,7 +33,6 @@ const SCHEMES = {
   },
   triad: {
     label: "トライアド",
-    note: "色相環を三等分します。120° 間隔の 3 色です。",
     colors: [
       { offset: 0, role: "メイン" },
       { offset: 120, role: "+120°" },
@@ -45,7 +41,6 @@ const SCHEMES = {
   },
   tetrad: {
     label: "テトラード",
-    note: "90° 間隔の正方形配置です（長方形のテトラードではありません）。",
     colors: [
       { offset: 0, role: "メイン" },
       { offset: 90, role: "+90°" },
@@ -55,7 +50,6 @@ const SCHEMES = {
   },
   pentad: {
     label: "ペンタード",
-    note: "色相環を五等分します。72° 間隔の正五角形、5 色です。",
     colors: [
       { offset: 0, role: "メイン" },
       { offset: 72, role: "+72°" },
@@ -66,7 +60,6 @@ const SCHEMES = {
   },
   hexad: {
     label: "ヘクサード",
-    note: "色相環を六等分します。60° 間隔の正六角形、6 色です。",
     colors: [
       { offset: 0, role: "メイン" },
       { offset: 60, role: "+60°" },
@@ -89,7 +82,6 @@ const wheel = document.getElementById("wheel");
 const hub = document.getElementById("hub");
 const markers = document.getElementById("markers");
 const schemeButtons = document.getElementById("schemes");
-const schemeNote = document.getElementById("scheme-note");
 const angleReadout = document.getElementById("angle-readout");
 const satInput = document.getElementById("sat");
 const litInput = document.getElementById("lit");
@@ -156,7 +148,7 @@ function renderMarkers(colors) {
     }
     const rad = (color.hue * Math.PI) / 180;
     el.classList.toggle("main", color.offset === 0);
-    el.style.backgroundColor = color.hex;
+    el.style.setProperty("--marker-color", color.hex);
     el.style.left = `${50 + Math.sin(rad) * reach}%`;
     el.style.top = `${50 - Math.cos(rad) * reach}%`;
     el.title = `${color.role} ${formatNum(color.hue)}° ${color.hex}`;
@@ -253,7 +245,6 @@ function render({ keepHex = false } = {}) {
   renderSwatches(colors);
   renderAngleReadout(colors);
 
-  schemeNote.textContent = SCHEMES[state.scheme].note;
   schemeRadio.setValue(state.scheme, { silent: true });
 
   const satText = String(Math.round(state.sat));

@@ -6,6 +6,10 @@
   background: var(--panel);
 }
 
+.btn {
+  border: none;
+}
+
 .surface-btn {
   border: none;
   background: var(--bg-input);
@@ -330,6 +334,31 @@
   min-width: 4.5em;
   justify-content: flex-end;
   font-size: 12.5px;
+}
+
+.range-input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -5px;
+  border: none;
+  background: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent);
+}
+
+.range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.range-input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent);
 }
 
 /* Choices Grid */
