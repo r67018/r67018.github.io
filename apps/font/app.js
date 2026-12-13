@@ -47,10 +47,6 @@ let loadToken = 0;
 const startViewEl = document.getElementById("start-view");
 const startCategoriesEl = document.getElementById("start-categories");
 const startModesEl = document.getElementById("start-modes");
-const modeDescFamousEl = document.getElementById("mode-desc-famous");
-const modeDescEssentialEl = document.getElementById("mode-desc-essential");
-const modeCountFamousEl = document.getElementById("mode-count-famous");
-const modeCountEssentialEl = document.getElementById("mode-count-essential");
 const startSummaryEl = document.getElementById("start-summary");
 const startBtn = document.getElementById("start-btn");
 
@@ -87,8 +83,6 @@ const feedbackEl = document.getElementById("feedback");
 const feedbackBadgeEl = document.getElementById("feedback-badge");
 const feedbackTitleEl = document.getElementById("feedback-title");
 const feedbackChipsEl = document.getElementById("feedback-chips");
-const feedbackUsageEl = document.getElementById("feedback-usage");
-const feedbackDescEl = document.getElementById("feedback-desc");
 const studyGlyphsEl = document.getElementById("study-glyphs");
 const memorizeTipEl = document.getElementById("memorize-tip");
 const nextBtn = document.getElementById("next-btn");
@@ -109,7 +103,6 @@ const resultModeChipEl = document.getElementById("result-mode-chip");
 const resultRateEl = document.getElementById("result-rate");
 const resultScoreEl = document.getElementById("result-score");
 const resultTotalEl = document.getElementById("result-total");
-const resultMessageEl = document.getElementById("result-message");
 const playAgainBtn = document.getElementById("play-again-btn");
 const backToModesBtn = document.getElementById("back-to-modes-btn");
 const reviewListEl = document.getElementById("review-list");
@@ -158,15 +151,8 @@ function applySpecimenStyles(el) {
 function renderStartScreen() {
   const category = CATEGORIES[state.category];
   const mode = MODES[state.mode];
-  const famousCount = getFontsByPool(state.category, "famous").length;
-  const essentialCount = getFontsByPool(state.category, "essential").length;
 
-  modeDescFamousEl.textContent = MODES.famous.descriptions[state.category];
-  modeDescEssentialEl.textContent = MODES.essential.descriptions[state.category];
-  modeCountFamousEl.textContent = `${famousCount} 書体からランダム ${TOTAL_QUESTIONS} 問`;
-  modeCountEssentialEl.textContent = `${essentialCount} 書体からランダム ${TOTAL_QUESTIONS} 問`;
-
-  startSummaryEl.textContent = `${category.label} · ${mode.label}（全 ${TOTAL_QUESTIONS} 問 / 4 択）`;
+  startSummaryEl.textContent = `${category.label} · ${mode.label} · 全 ${TOTAL_QUESTIONS} 問`;
   startCategoryRadio.setValue(state.category, { silent: true });
   startModeRadio.setValue(state.mode, { silent: true });
 }
@@ -305,19 +291,11 @@ function renderStudyGlyphs(font) {
     charEl.style.fontFamily = `"${font.family}"`;
     charEl.textContent = point.glyph;
 
-    const body = document.createElement("div");
-    body.className = "glyph-body";
+    const text = document.createElement("p");
+    text.className = "glyph-text";
+    text.textContent = point.label;
 
-    const label = document.createElement("span");
-    label.className = "glyph-label";
-    label.textContent = point.label;
-
-    const note = document.createElement("p");
-    note.className = "glyph-note";
-    note.textContent = point.note;
-
-    body.append(label, note);
-    li.append(charEl, body);
+    li.append(charEl, text);
     studyGlyphsEl.append(li);
   });
 
@@ -350,14 +328,15 @@ function renderFeedback() {
   feedbackBadgeEl.textContent = isCorrect ? "正解" : "不正解";
   feedbackTitleEl.textContent = answer.name;
 
-  feedbackChipsEl.replaceChildren(
+  const chips = [
     createChip(answer.classification, "cat"),
     createChip(`${answer.designer} · ${answer.year}`),
-    createChip(answer.weightInfo)
-  );
-  feedbackUsageEl.textContent = answer.usage ? `よく使われる場面: ${answer.usage}` : "";
-  feedbackUsageEl.classList.toggle("hidden", !answer.usage);
-  feedbackDescEl.textContent = answer.features;
+    createChip(answer.weightInfo),
+  ];
+  if (answer.usage) {
+    chips.push(createChip(answer.usage));
+  }
+  feedbackChipsEl.replaceChildren(...chips);
 
   renderStudyGlyphs(answer);
   applySpecimenStyles(studyGlyphsEl);
@@ -399,7 +378,6 @@ function renderResult() {
   resultRateEl.textContent = `正答率 ${summary.rate}%`;
   resultScoreEl.textContent = String(summary.correct);
   resultTotalEl.textContent = `/ ${summary.total} 正解`;
-  resultMessageEl.textContent = summary.message;
 
   reviewListEl.replaceChildren();
   state.questions.forEach((q, idx) => {
@@ -451,13 +429,6 @@ function renderResult() {
 
     const study = document.createElement("div");
     study.className = "review-study";
-
-    if (q.answer.usage) {
-      const usageEl = document.createElement("p");
-      usageEl.className = "review-usage";
-      usageEl.textContent = `よく使われる場面: ${q.answer.usage}`;
-      study.append(usageEl);
-    }
 
     const points = q.answer.watchPoints ?? [];
     if (points.length > 0) {

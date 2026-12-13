@@ -1,4 +1,4 @@
-/* 枠線は使わず、ニュートラルな背景色の濃淡と余白で階層を構成する */
+/* 枠線なし・同系色背景なし・補足サブテキストなしのミニマル階層 */
 .surface {
   padding: 16px 18px;
   border: none;
@@ -17,13 +17,13 @@
 
 /* Start Screen */
 .start-view {
-  max-width: 820px;
+  max-width: 720px;
 }
 
 .start-card {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
   padding: 22px 24px;
 }
 
@@ -48,10 +48,11 @@
 
 .option-card {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
   width: 100%;
-  padding: 16px 18px;
+  min-height: 64px;
+  padding: 14px 18px;
   border: none;
   border-radius: var(--radius);
   background: var(--bg-input);
@@ -80,12 +81,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-md);
   background: var(--panel);
   color: var(--text-muted);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -97,23 +98,9 @@
   color: var(--bg-input);
 }
 
-.option-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.option-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
 .option-title {
-  font-size: 15.5px;
+  flex: 1;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-secondary);
   line-height: 1.35;
@@ -136,39 +123,16 @@
   visibility: visible;
 }
 
-.option-desc {
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.option-card.active .option-desc,
-.option-card[aria-checked="true"] .option-desc {
-  color: var(--text-primary);
-}
-
-.option-count {
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-.option-card.active .option-count,
-.option-card[aria-checked="true"] .option-count {
-  color: var(--text-secondary);
-}
-
 .start-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 16px;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 .start-summary {
-  margin: 0;
   font-size: 12.5px;
   color: var(--text-muted);
 }
@@ -461,7 +425,7 @@
   margin-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   padding: 18px 20px;
 }
 
@@ -512,29 +476,14 @@
 }
 
 .feedback-chips {
-  margin-top: 0;
-}
-
-.feedback-usage {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--accent);
-}
-
-.feedback-desc {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--text-primary);
+  margin-top: -4px;
 }
 
 /* Diagnostic Glyph Spotlight & Study Memo */
 .study-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px;
 }
 
 .study-heading {
@@ -549,7 +498,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 10px;
 }
 
@@ -566,7 +515,7 @@
 
 .glyph-char {
   flex-shrink: 0;
-  min-width: 1.35em;
+  min-width: 1.3em;
   text-align: center;
   color: var(--text-secondary);
   font-size: 46px;
@@ -576,62 +525,26 @@
   line-height: 1.1;
 }
 
-.glyph-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.glyph-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  line-height: 1.4;
-}
-
-.glyph-note {
+.glyph-text {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.memorize-box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 15px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--bg-input);
-}
-
-.memorize-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 .memorize-tip {
   margin: 0;
+  padding: 13px 16px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
   font-size: 13px;
   line-height: 1.65;
   color: var(--text-secondary);
 }
 
 /* Side-by-Side Comparison */
-.compare-wrap {
-  margin-top: 8px;
-}
-
-.compare-heading {
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -663,7 +576,7 @@
 }
 
 .compare-sample-box {
-  max-height: 180px;
+  max-height: 240px;
   overflow: auto;
 }
 
@@ -699,7 +612,7 @@
 .result-summary-main {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .result-eyebrow {
@@ -733,12 +646,6 @@
 .result-total {
   font-size: 16px;
   color: var(--text-muted);
-}
-
-.result-message {
-  margin: 2px 0 0;
-  font-size: 13.5px;
-  color: var(--text-primary);
 }
 
 .result-actions {
@@ -792,12 +699,6 @@
 .review-wrong-note {
   font-size: 12px;
   color: var(--danger);
-}
-
-.review-usage {
-  margin: 0;
-  font-size: 12px;
-  color: var(--accent);
 }
 
 .review-preview {

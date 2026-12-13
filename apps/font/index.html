@@ -22,73 +22,50 @@
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/base.css?v=0.2.0">
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/layout.css?v=0.2.0">
   <link rel="stylesheet" href="https://r67018.com/ui/src/css/components.css?v=0.2.0">
-  <link rel="stylesheet" href="./style.css?v=0.5.0">
+  <link rel="stylesheet" href="./style.css?v=0.6.0">
 </head>
 <body>
   <div class="page-container wide">
     <header class="page-header">
       <a class="back-link" href="../">← Back</a>
       <h1 class="page-title">フォントクイズ</h1>
-      <p class="page-subtitle">表示された書体の名前を 4 択から当てる学習ゲーム（全 5 問）。サイズやウェイトを動かしながら、見分けるポイントを覚えられます。</p>
     </header>
 
-    <!-- 1. スタート画面（言語・モード選択） -->
+    <!-- 1. スタート画面（書体・モード選択） -->
     <section id="start-view" class="start-view" aria-label="クイズ設定">
       <div class="surface start-card">
         <div class="start-group">
-          <h2 class="start-step-title">1. 書体を選ぶ</h2>
+          <h2 class="start-step-title">書体</h2>
           <div id="start-categories" class="option-grid" role="radiogroup" aria-label="書体カテゴリ">
             <button type="button" class="option-card active" role="radio" data-category="latin" aria-checked="true">
               <span class="option-glyph" aria-hidden="true">Aa</span>
-              <span class="option-body">
-                <span class="option-head">
-                  <span class="option-title">欧文</span>
-                  <span class="option-selected-badge">選択中</span>
-                </span>
-                <span class="option-desc">ブランドロゴ・ファッション誌・書籍・ポスターの名作アルファベット書体</span>
-              </span>
+              <span class="option-title">欧文</span>
+              <span class="option-selected-badge">選択中</span>
             </button>
             <button type="button" class="option-card" role="radio" data-category="japanese" aria-checked="false">
               <span class="option-glyph" aria-hidden="true">あ</span>
-              <span class="option-body">
-                <span class="option-head">
-                  <span class="option-title">和文</span>
-                  <span class="option-selected-badge">選択中</span>
-                </span>
-                <span class="option-desc">企業ブランド・装丁・広告・看板・日常で出会う代表的な日本語書体</span>
-              </span>
+              <span class="option-title">和文</span>
+              <span class="option-selected-badge">選択中</span>
             </button>
           </div>
         </div>
 
         <div class="start-group">
-          <h2 class="start-step-title">2. モードを選ぶ</h2>
+          <h2 class="start-step-title">モード</h2>
           <div id="start-modes" class="option-grid" role="radiogroup" aria-label="出題モード">
             <button type="button" class="option-card active" role="radio" data-mode="famous" aria-checked="true">
-              <span class="option-body">
-                <span class="option-head">
-                  <span class="option-title">超有名なフォント</span>
-                  <span class="option-selected-badge">選択中</span>
-                </span>
-                <span id="mode-desc-famous" class="option-desc">世界的なブランドロゴ・ファッション誌・書籍・ポスターで誰もが一度は目にする絶対定番。</span>
-                <span id="mode-count-famous" class="option-count meta-mono">10 書体からランダム 5 問</span>
-              </span>
+              <span class="option-title">超有名なフォント</span>
+              <span class="option-selected-badge">選択中</span>
             </button>
             <button type="button" class="option-card" role="radio" data-mode="essential" aria-checked="false">
-              <span class="option-body">
-                <span class="option-head">
-                  <span class="option-title">知っておきたいフォント</span>
-                  <span class="option-selected-badge">選択中</span>
-                </span>
-                <span id="mode-desc-essential" class="option-desc">映画ポスター・装丁・広告・ブランディングなど、デザインの現場で押さえておきたい名書体。</span>
-                <span id="mode-count-essential" class="option-count meta-mono">10 書体からランダム 5 問</span>
-              </span>
+              <span class="option-title">知っておきたいフォント</span>
+              <span class="option-selected-badge">選択中</span>
             </button>
           </div>
         </div>
 
         <div class="start-footer">
-          <p id="start-summary" class="start-summary meta-mono">欧文 · 超有名なフォント（全 5 問 / 4 択）</p>
+          <span id="start-summary" class="start-summary meta-mono">欧文 · 超有名なフォント · 全 5 問</span>
           <button type="button" id="start-btn" class="btn btn-primary start-btn">クイズを始める →</button>
         </div>
       </div>
@@ -138,7 +115,7 @@
               spellcheck="false"
               autocomplete="off"
               aria-label="サンプル文字を編集"
-              placeholder="任意の文字を入力して書体を確認できます..."
+              placeholder="任意の文字を入力"
             >
           </div>
         </section>
@@ -200,21 +177,19 @@
         </div>
 
         <div id="feedback-chips" class="chip-row feedback-chips"></div>
-        <p id="feedback-usage" class="feedback-usage"></p>
-        <p id="feedback-desc" class="feedback-desc"></p>
 
         <div class="study-section">
-          <p class="study-heading">ここを見る — 見分けポイント</p>
+          <p class="study-heading">見分けポイント</p>
           <ul id="study-glyphs" class="glyph-grid" aria-label="注目文字と見分け方"></ul>
         </div>
 
-        <div class="memorize-box">
-          <span class="memorize-label">次回当てるコツ</span>
+        <div class="study-section">
+          <p class="study-heading">次回当てるコツ</p>
           <p id="memorize-tip" class="memorize-tip"></p>
         </div>
 
-        <div id="compare-wrap" class="compare-wrap hidden">
-          <p class="compare-heading">見比べプレビュー（上のスライダーと連動）</p>
+        <div id="compare-wrap" class="study-section hidden">
+          <p class="study-heading">見比べプレビュー</p>
           <div class="compare-grid">
             <div class="compare-card is-answer">
               <div class="compare-card-head">
@@ -252,7 +227,6 @@
             <span id="result-score" class="result-score">0</span>
             <span id="result-total" class="result-total">/ 5 正解</span>
           </p>
-          <p id="result-message" class="result-message"></p>
         </div>
         <div class="result-actions">
           <button type="button" id="play-again-btn" class="btn btn-primary">もう 5 問挑戦する</button>
@@ -261,12 +235,12 @@
       </div>
 
       <div class="review-section">
-        <h2 class="section-title">今回の 5 問をふりかえる</h2>
+        <h2 class="section-title">今回の 5 問</h2>
         <ol id="review-list" class="review-list"></ol>
       </div>
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=0.5.0"></script>
+  <script type="module" src="./app.js?v=0.6.0"></script>
 </body>
 </html>
