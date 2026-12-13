@@ -3,7 +3,7 @@ import {
   MODES,
   getFontsByPool,
   loadFontFace,
-} from "./fonts.js?v=0.5.0";
+} from "./fonts.js?v=0.8.0";
 import {
   TOTAL_QUESTIONS,
   createRound,
@@ -151,8 +151,9 @@ function applySpecimenStyles(el) {
 function renderStartScreen() {
   const category = CATEGORIES[state.category];
   const mode = MODES[state.mode];
+  const poolCount = getFontsByPool(state.category, state.mode).length;
 
-  startSummaryEl.textContent = `${category.label} · ${mode.label} · 全 ${TOTAL_QUESTIONS} 問`;
+  startSummaryEl.textContent = `${category.label} · ${mode.label}（${poolCount} 書体から ${TOTAL_QUESTIONS} 問）`;
   startCategoryRadio.setValue(state.category, { silent: true });
   startModeRadio.setValue(state.mode, { silent: true });
 }

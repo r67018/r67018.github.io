@@ -1,4 +1,4 @@
-// デザイン・ブランド・出版・広告分野の有名書体カタログ（欧文・和文 × 2 モード = 計 40 書体）
+// デザイン・ブランド・出版・広告分野の有名書体カタログ（欧文 34 書体・和文 28 書体 = 計 62 書体）
 
 export const CATEGORIES = {
   latin: {
@@ -51,28 +51,16 @@ export const MODES = {
   famous: {
     id: "famous",
     label: "超有名なフォント",
-    descriptions: {
-      latin:
-        "世界的なブランドロゴ・ファッション誌・書籍・ポスターで誰もが一度は目にする絶対定番。",
-      japanese:
-        "企業の公式書体・看板・書籍・テレビなど、日常のあらゆる場面で目にする代表的な日本語書体。",
-    },
   },
   essential: {
     id: "essential",
     label: "知っておきたいフォント",
-    descriptions: {
-      latin:
-        "映画ポスター・装丁・広告・ブランディングなど、デザインの現場で押さえておきたい名書体。",
-      japanese:
-        "アンチック体・装飾明朝・特太見出し・毛筆など、装丁やポスター制作で武器になる書体。",
-    },
   },
 };
 
 export const FONTS = [
   // =========================================================
-  // 欧文 × 超有名なフォント（10 書体）
+  // 欧文 × 超有名なフォント（18 書体）
   // =========================================================
   {
     id: "eb-garamond",
@@ -87,24 +75,10 @@ export const FONTS = [
     weightInfo: "Variable 400–800",
     usage: "書籍本文・Apple 旧スローガン・Rolex 等の高級ブランド系譜",
     previewText: "Classic Renaissance — Aa Ee Gg Qq",
-    features:
-      "16 世紀の活字設計家クロード・ギャラモンの名作を忠実に復刻した古典セリフ。書籍やラグジュアリー広告の王道として 400 年以上愛される骨格です。",
     watchPoints: [
-      {
-        glyph: "e",
-        label: "高い横棒と小さな目",
-        note: "上の空間（目）が小さく横棒が高いのは、ルネサンス古典セリフの象徴。",
-      },
-      {
-        glyph: "a",
-        label: "小ぶりな小文字と斜め軸",
-        note: "線の細い部分が左に傾く斜めストレスで、柔らかさと気品がある。",
-      },
-      {
-        glyph: "Q",
-        label: "長く優雅に伸びる尾",
-        note: "カリグラフィー由来の長い尾が、古典活字らしい品格を演出する。",
-      },
+      { glyph: "e", label: "高い横棒と小さな目" },
+      { glyph: "a", label: "小ぶりな小文字と斜め軸" },
+      { glyph: "Q", label: "長く優雅に伸びる尾" },
     ],
     memorizeTip:
       "セリフ体の中で「小文字が小ぶり」「e の目が小さく横棒が高い」「線の太細差が穏やかで古典的」なら EB Garamond。",
@@ -123,24 +97,10 @@ export const FONTS = [
     weightInfo: "Variable 400–900",
     usage: "VOGUE・Calvin Klein・Valentino 等のファッション誌・ラグジュアリー系譜",
     previewText: "VOGUE & Luxury — Aa Bb Oo Qq",
-    features:
-      "イタリアの巨匠ジャンバティスタ・ボドニによるモダンセリフの復刻。鋭い極細の水平セリフと強い太細コントラストが、ハイファッションの世界観を象徴します。",
     watchPoints: [
-      {
-        glyph: "O",
-        label: "垂直軸の極端な太細差",
-        note: "左右が太く上下が針のように細い。傾きのない真っすぐ垂直な強弱。",
-      },
-      {
-        glyph: "T",
-        label: "まっすぐ薄い直線セリフ",
-        note: "付け根のカーブ（ブラケット）がほぼない、シャープな水平ヘアラインセリフ。",
-      },
-      {
-        glyph: "Q",
-        label: "端正で幾何学的な尾",
-        note: "GFS Didot よりわずかに力強く、モダンで端正なシルエット。",
-      },
+      { glyph: "O", label: "垂直軸の極端な太細差" },
+      { glyph: "T", label: "まっすぐ薄い直線セリフ" },
+      { glyph: "Q", label: "端正で幾何学的な尾" },
     ],
     memorizeTip:
       "「縦画が極太・横画とセリフが針のように細い直線」のハイファッション書体。Playfair Display より幾何学的で鋭い印象なら Bodoni Moda。",
@@ -158,24 +118,10 @@ export const FONTS = [
     weightInfo: "400（単一ウェイト）",
     usage: "Harper's BAZAAR・Giorgio Armani・ZARA 等のファッション・ブランド系譜",
     previewText: "Parisian Couture — Aa Ee Gg Qq",
-    features:
-      "フランスのディド家が確立したディドニ体の正統復刻。Bodoni と双璧をなす高級ファッション・美容・雑誌の象徴的な書体です。",
     watchPoints: [
-      {
-        glyph: "O",
-        label: "繊細で優雅な垂直コントラスト",
-        note: "Bodoni と同じ極細ヘアラインを持つが、全体がさらに軽やかで繊細。",
-      },
-      {
-        glyph: "a",
-        label: "細身で優雅な涙滴・丸端",
-        note: "横幅がややスリムで、フランス活字らしい上品な気品が漂う。",
-      },
-      {
-        glyph: "R",
-        label: "しなやかに反る優美な脚",
-        note: "直立した骨格に優雅なカーブが添えられ、高級ブランドロゴの佇まいになる。",
-      },
+      { glyph: "O", label: "繊細で優雅な垂直コントラスト" },
+      { glyph: "a", label: "細身でスリムな優雅な輪郭" },
+      { glyph: "R", label: "しなやかに反る優美な脚" },
     ],
     memorizeTip:
       "Bodoni と並ぶハイブランドの王道ディドニ体。単一ウェイトで極めて繊細・スリム、パリ風の軽やかな気品があれば GFS Didot。",
@@ -193,24 +139,10 @@ export const FONTS = [
     weightInfo: "400 / 700",
     usage: "高級ブランド・出版・知的な新聞・文芸誌（Baskerville 系譜）",
     previewText: "Editorial Authority — Aa Ee Gg Qq",
-    features:
-      "18 世紀英国のジョン・バスカヴィルによる名作セリフの復刻。オールドスタイルとモダンの中間に位置し、知性と信頼感を兼ね備えます。",
     watchPoints: [
-      {
-        glyph: "g",
-        label: "下が開いた二層の g",
-        note: "下ループの左下がわずかに開いて流れる、Baskerville 最大の代名詞。",
-      },
-      {
-        glyph: "Q",
-        label: "優雅に波打つ長い尾",
-        note: "底部から柔らかく外へたなびく尾が知的な品格を感じさせる。",
-      },
-      {
-        glyph: "O",
-        label: "垂直に近い安定した強弱",
-        note: "EB Garamond より縦横コントラストが明快で、Bodoni より温かみがある。",
-      },
+      { glyph: "g", label: "下ループが開いた二層の g" },
+      { glyph: "Q", label: "優雅に波打つ長い尾" },
+      { glyph: "O", label: "垂直に近い安定した強弱" },
     ],
     memorizeTip:
       "まず小文字の「g」を見る。下ループがわずかに開いた知的なトランジショナル・セリフなら Libre Baskerville。",
@@ -228,24 +160,10 @@ export const FONTS = [
     weightInfo: "400 / 700",
     usage: "米国独立宣言・英国出版・雑誌エディトリアル（Caslon 系譜）",
     previewText: "When in doubt, use Caslon — Aa Gg",
-    features:
-      "「迷ったら Caslon を使え」という格言を生んだ英国の伝説的活字を復刻。力強くも親しみやすい、王道のエディトリアル・セリフです。",
     watchPoints: [
-      {
-        glyph: "A",
-        label: "頭頂にちょこんと乗るへこみ",
-        note: "大文字 A の頂点がわずかに左へくぼむ Caslon ならではの味わい。",
-      },
-      {
-        glyph: "C",
-        label: "上下の両端に付く力強いセリフ",
-        note: "大文字 C の上端・下端ともにしっかりしたセリフ（ハーフセリフ）が付く。",
-      },
-      {
-        glyph: "a",
-        label: "EB Garamond よりどっしりした骨格",
-        note: "小文字が大きめで太みがあり、新聞や雑誌の本文で揺るがない存在感。",
-      },
+      { glyph: "A", label: "頭頂にわずかなへこみがある A" },
+      { glyph: "C", label: "上下両端に付く力強いセリフ" },
+      { glyph: "a", label: "Garamond よりどっしりした骨格" },
     ],
     memorizeTip:
       "EB Garamond より一回りどっしり力強く、Libre Baskerville よりクラシックで温かいオールドスタイルなら Libre Caslon Text。",
@@ -263,27 +181,35 @@ export const FONTS = [
     weightInfo: "Variable 400–900",
     usage: "ファッション誌・コスメ・ホテル・ウェディング・カフェの見出し定番",
     previewText: "Editorial & Beauty — Aa Bb Gg Qq",
-    features:
-      "18 世紀末のトランジショナル〜モダン過渡期に着想を得た華やかな見出し書体。豊かな装飾性と高い視認性で、現代のデザイン全般で圧倒的に使われます。",
     watchPoints: [
-      {
-        glyph: "a",
-        label: "丸いボールターミナル",
-        note: "a・c・f・r の先端が丸玉状に膨らむ華やかな装飾がひと目で分かる。",
-      },
-      {
-        glyph: "O",
-        label: "豊かな太細コントラスト",
-        note: "Bodoni よりブラケット（セリフ付け根の曲線）が柔らかく、親しみやすい華やかさ。",
-      },
-      {
-        glyph: "Q",
-        label: "くるんと巻く優美な尾",
-        note: "大きく華麗にカーブする尾が雑誌タイトルらしい表情を生む。",
-      },
+      { glyph: "a", label: "先端の丸いボールターミナル" },
+      { glyph: "O", label: "豊かな太細コントラスト" },
+      { glyph: "Q", label: "くるんと巻く優美な尾" },
     ],
     memorizeTip:
       "Bodoni / Didot より丸みと愛嬌があり、「a・c・r の先の丸玉（ボールターミナル）」と高い小文字が目立ったら Playfair Display。",
+  },
+  {
+    id: "merriweather",
+    category: "latin",
+    mode: "famous",
+    name: "Merriweather",
+    family: "Merriweather",
+    googleSpec:
+      "Merriweather:ital,opsz,wdth,wght@0,18..144,87..112,300..900;1,18..144,87..112,300..900",
+    classification: "コンテンポラリー・セリフ",
+    designer: "Sorkin Type",
+    year: 2010,
+    weightInfo: "Variable 300–900",
+    usage: "ニュース・記事メディア・長文出版の定番スクリーンセリフ",
+    previewText: "Sturdy Screen Serif — Aa Ee Gg Mm",
+    watchPoints: [
+      { glyph: "a", label: "大きくどっしりした小文字" },
+      { glyph: "e", label: "かすれにくい太めの横画" },
+      { glyph: "M", label: "付け根が太く頑丈なセリフ" },
+    ],
+    memorizeTip:
+      "セリフ体の中で「小文字が一番大きく、横画も太くてどっしり頑丈」なら Merriweather。",
   },
   {
     id: "montserrat",
@@ -298,24 +224,10 @@ export const FONTS = [
     weightInfo: "Variable 100–900",
     usage: "ブランドロゴ・アパレル・イベントポスター・街の看板（Gotham と並ぶ定番）",
     previewText: "Brand & Signage — Aa Gg Mm Ww",
-    features:
-      "ブエノスアイレスの古い街角の看板に着想を得た幾何学サンセリフ。横幅がゆったり広く、ブランドロゴや見出しで抜群の存在感を放ちます。",
     watchPoints: [
-      {
-        glyph: "G",
-        label: "はっきりした横棒（あご）",
-        note: "真円に近い輪郭に水平のバーがくっきり入る幾何学的な大文字 G。",
-      },
-      {
-        glyph: "M",
-        label: "広い幅と鋭く尖る頂点",
-        note: "左右に広く堂々と開き、M や W の先端が鋭く尖る。",
-      },
-      {
-        glyph: "a",
-        label: "二層の a（Poppins との違い）",
-        note: "同じ幾何学サンセリフでも、a が二層なら Montserrat、一層なら Poppins。",
-      },
+      { glyph: "G", label: "はっきりした水平の横棒（あご）" },
+      { glyph: "M", label: "広い幅と鋭く尖る頂点" },
+      { glyph: "a", label: "二層の a（Poppins との違い）" },
     ],
     memorizeTip:
       "横幅がゆったり広い幾何学サンセリフ。小文字「a」が二層で「M」「W」の頂点が鋭く尖っていれば Montserrat。",
@@ -334,62 +246,13 @@ export const FONTS = [
     weightInfo: "100–900",
     usage: "モダンブランドロゴ・パッケージ・広告・アプリ全般の超定番",
     previewText: "Pure Geometric — Aa Bb Oo Gg",
-    features:
-      "コンパスで描いたような純粋な円と直線で構成された幾何学サンセリフ。明るくモダンな印象で、現代のブランディングやパッケージの定番です。",
     watchPoints: [
-      {
-        glyph: "a",
-        label: "一層（1 階建て）の丸い a",
-        note: "上のフックがない「真円＋縦棒」の形。最も見分けやすい決定的ポイント。",
-      },
-      {
-        glyph: "o",
-        label: "ほぼ完全な真円",
-        note: "o・b・d・p・q がすべて均一な線幅の真円を描く。",
-      },
-      {
-        glyph: "g",
-        label: "真円ベースの一層 g",
-        note: "a も g もシンプルな一層構造で、ポップで幾何学的な統一感がある。",
-      },
+      { glyph: "a", label: "一層（1 階建て）の丸い a" },
+      { glyph: "o", label: "コンパスのような完全な真円" },
+      { glyph: "g", label: "真円ベースの一層 g" },
     ],
     memorizeTip:
       "まず小文字の「a」を見る。1 階建ての丸い「a」と真円の「o」が並んでいたら迷わず Poppins。",
-  },
-  {
-    id: "bebas-neue",
-    category: "latin",
-    mode: "famous",
-    name: "Bebas Neue",
-    family: "Bebas Neue",
-    googleSpec: "Bebas+Neue",
-    classification: "コンデンスド・ディスプレイ（大文字専用）",
-    designer: "常松涼一（Dharma Type）",
-    year: 2010,
-    weightInfo: "400（単一ウェイト）",
-    usage: "Netflix 初期ロゴ・映画ポスター・スポーツ広告・雑誌カバーの超定番",
-    previewText: "CINEMA POSTER & HEADLINE 0123",
-    features:
-      "日本人書体デザイナー常松涼一氏が生み出し、世界中で大ヒットした大文字専用の長体サンセリフ。映画・スポーツ・広告見出しの「顔」として定着しています。",
-    watchPoints: [
-      {
-        glyph: "A",
-        label: "すべて大文字（オールキャップス）",
-        note: "小文字を入力してもすべて大文字で組まれる、見出し特化の潔い設計。",
-      },
-      {
-        glyph: "O",
-        label: "極端に縦長でスリムな輪郭",
-        note: "左右が真っすぐ縦に落ち、文字を詰めて並べると迫力ある帯になる。",
-      },
-      {
-        glyph: "R",
-        label: "無駄のないシャープな脚",
-        note: "装飾を削ぎ落としたクリーンな骨格で、ロゴやポスターで強烈に映える。",
-      },
-    ],
-    memorizeTip:
-      "「すべて大文字」かつ「極端に縦長なサンセリフ」なら即 Bebas Neue。映画ポスターやスポーツ広告の定番。",
   },
   {
     id: "roboto",
@@ -404,31 +267,185 @@ export const FONTS = [
     weightInfo: "Variable 100–900",
     usage: "Android・YouTube・Google 製品・案内サインなど日常で最も目にする定番",
     previewText: "Everyday Modern — Aa Gg Rr 0123",
-    features:
-      "スマートフォンや動画サービス、街のデジタルサイネージなど日常で最も目に触れる現代の定番サンセリフ。機械的骨格に自然なカーブを融合しています。",
     watchPoints: [
-      {
-        glyph: "R",
-        label: "まっすぐ斜めに伸びる脚",
-        note: "曲線ではなく直線的に右下へスッと伸びる脚が分かりやすい目印。",
-      },
-      {
-        glyph: "g",
-        label: "二層（2 階建て）の g",
-        note: "下に閉じたループと右上の小さな耳がある。幾何学系（Montserrat・Poppins）とはここが違う。",
-      },
-      {
-        glyph: "a",
-        label: "やや縦長で均整の取れた二層 a",
-        note: "Montserrat より横幅が締まり、ニュースや案内表示に馴染む端正な幅。",
-      },
+      { glyph: "R", label: "まっすぐ斜めに伸びる脚" },
+      { glyph: "g", label: "閉じた下ループの二層 g" },
+      { glyph: "a", label: "やや縦長で均整の取れた二層 a" },
     ],
     memorizeTip:
-      "超有名サンセリフの中で「二層の g」＋「まっすぐな R の脚」＋「やや締まった自然な幅」なら Roboto。",
+      "サンセリフの中で「二層の g」＋「まっすぐ斜めの R の脚」＋「やや締まった自然な幅」なら Roboto。",
+  },
+  {
+    id: "open-sans",
+    category: "latin",
+    mode: "famous",
+    name: "Open Sans",
+    family: "Open Sans",
+    googleSpec: "Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800",
+    classification: "ヒューマニスト・サンセリフ",
+    designer: "Steve Matteson",
+    year: 2011,
+    weightInfo: "Variable 300–800",
+    usage: "企業ブランド・広告・印刷・Web 全般で世界屈指の使用率を誇る定番",
+    previewText: "Open & Friendly — Aa Ee Gg Rr",
+    watchPoints: [
+      { glyph: "g", label: "大きく開いた二層の g" },
+      { glyph: "e", label: "広く明るい開口部（アパーチャー）" },
+      { glyph: "R", label: "ゆったり開く親しみやすい脚" },
+    ],
+    memorizeTip:
+      "Roboto と迷ったら「e・c の開きの広さ」と「全体のゆったりした親しみやすさ」を見る。開放的な二層 g なら Open Sans。",
+  },
+  {
+    id: "lato",
+    category: "latin",
+    mode: "famous",
+    name: "Lato",
+    family: "Lato",
+    googleSpec: "Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,400;1,700",
+    classification: "ヒューマニスト・サンセリフ",
+    designer: "Łukasz Dziedzic",
+    year: 2010,
+    weightInfo: "100–900",
+    usage: "企業ブランディング・プレゼン・パッケージ・広告で広く愛される定番",
+    previewText: "Warm Structure — Aa Gg Qq Rr",
+    watchPoints: [
+      { glyph: "Q", label: "円の内側から突き抜ける尾" },
+      { glyph: "g", label: "耳が丸く穏やかな二層 g" },
+      { glyph: "a", label: "角にほんのり丸みのある二層 a" },
+    ],
+    memorizeTip:
+      "Open Sans より少し上品ですっきりしており、拡大すると角にわずかな丸みがある。「内側から抜ける Q の尾」も強い目印。",
+  },
+  {
+    id: "oswald",
+    category: "latin",
+    mode: "famous",
+    name: "Oswald",
+    family: "Oswald",
+    googleSpec: "Oswald:wght@200..700",
+    classification: "コンデンスド・ゴシック",
+    designer: "Vernon Adams",
+    year: 2011,
+    weightInfo: "Variable 200–700",
+    usage: "新聞見出し・スポーツ・音楽ポスター・雑誌タイトル（Alternate Gothic 系）",
+    previewText: "Condensed News & Sport — Aa Oo Gg",
+    watchPoints: [
+      { glyph: "O", label: "極端に縦長・直線的な側面" },
+      { glyph: "a", label: "小文字も使える長体（二層 a）" },
+      { glyph: "e", label: "狭い横幅と縦長の空間" },
+    ],
+    memorizeTip:
+      "長体 3 種のうち「小文字があって、Anton ほど極太ではなく、標準ウェイトがスッキリ細長い」なら Oswald。",
+  },
+  {
+    id: "bebas-neue",
+    category: "latin",
+    mode: "famous",
+    name: "Bebas Neue",
+    family: "Bebas Neue",
+    googleSpec: "Bebas+Neue",
+    classification: "コンデンスド・ディスプレイ（大文字専用）",
+    designer: "常松涼一（Dharma Type）",
+    year: 2010,
+    weightInfo: "400（単一ウェイト）",
+    usage: "Netflix 初期ロゴ・映画ポスター・スポーツ広告・雑誌カバーの超定番",
+    previewText: "CINEMA POSTER & HEADLINE 0123",
+    watchPoints: [
+      { glyph: "A", label: "すべて大文字（オールキャップス）" },
+      { glyph: "O", label: "極端に縦長でスリムな輪郭" },
+      { glyph: "R", label: "装飾を削いだシャープな脚" },
+    ],
+    memorizeTip:
+      "「すべて大文字」かつ「すっきり縦長なサンセリフ」なら即 Bebas Neue。映画ポスターやスポーツ広告の定番。",
+  },
+  {
+    id: "anton",
+    category: "latin",
+    mode: "famous",
+    name: "Anton",
+    family: "Anton",
+    googleSpec: "Anton",
+    classification: "極太コンデンスド（Impact 系譜）",
+    designer: "Vernon Adams",
+    year: 2011,
+    weightInfo: "400（極太単一ウェイト）",
+    usage: "広告ポスター・雑誌見出し・スポーツ・動画サムネイル（Impact 系譜）",
+    previewText: "MAXIMUM IMPACT HEADLINE Aa Gg",
+    watchPoints: [
+      { glyph: "O", label: "極太の線幅と狭い隙間" },
+      { glyph: "a", label: "小文字もある極太長体" },
+      { glyph: "R", label: "紙面を圧倒する黒みの塊感" },
+    ],
+    memorizeTip:
+      "Oswald や Bebas Neue より圧倒的に太く、標準状態から Impact のような極太長体（小文字あり）なら Anton。",
+  },
+  {
+    id: "pacifico",
+    category: "latin",
+    mode: "famous",
+    name: "Pacifico",
+    family: "Pacifico",
+    googleSpec: "Pacifico",
+    classification: "ブラシ・スクリプト",
+    designer: "Vernon Adams",
+    year: 2011,
+    weightInfo: "400（単一ウェイト）",
+    usage: "カフェ・サーフブランド・ショップロゴ・レトロポスターの定番筆記体",
+    previewText: "California Surf & Cafe — Aa Bb",
+    watchPoints: [
+      { glyph: "a", label: "筆で描いたような丸い繋がり" },
+      { glyph: "P", label: "1950 年代サーフ風の伸びやかな大文字" },
+      { glyph: "g", label: "柔らかく跳ねる太めの筆記ループ" },
+    ],
+    memorizeTip:
+      "筆記体 2 種のうち「Lobster より細めで丸く、ゆったりと力の抜けた 50 年代サーフ・カフェ風」なら Pacifico。",
+  },
+  {
+    id: "lobster",
+    category: "latin",
+    mode: "famous",
+    name: "Lobster",
+    family: "Lobster",
+    googleSpec: "Lobster",
+    classification: "レトロ・スクリプト",
+    designer: "Pablo Impallari",
+    year: 2010,
+    weightInfo: "400（単一ウェイト）",
+    usage: "飲食・ベーカリー・ヴィンテージ看板・パッケージロゴの超定番筆記体",
+    previewText: "Vintage Diner & Bakery — Aa Bb",
+    watchPoints: [
+      { glyph: "L", label: "太く艶やかなヴィンテージ大文字" },
+      { glyph: "a", label: "力強く詰まった太字スクリプト" },
+      { glyph: "o", label: "縦長のメリハリある強弱カーブ" },
+    ],
+    memorizeTip:
+      "Pacifico より明らかに太く縦長で、アメリカの老舗ダイナー看板のように艶やかで力強い筆記体なら Lobster。",
+  },
+  {
+    id: "nunito",
+    category: "latin",
+    mode: "famous",
+    name: "Nunito",
+    family: "Nunito",
+    googleSpec: "Nunito:ital,wght@0,200..1000;1,200..1000",
+    classification: "ラウンド・サンセリフ",
+    designer: "Vernon Adams",
+    year: 2011,
+    weightInfo: "Variable 200–1000",
+    usage: "ライフスタイル・教育・子ども向け・親しみやすいブランドロゴ定番",
+    previewText: "Soft Rounded Ends — Aa Gg Nn Tt",
+    watchPoints: [
+      { glyph: "n", label: "半円状に丸く処理された先端" },
+      { glyph: "t", label: "角のない丸いクロスバー" },
+      { glyph: "g", label: "丸端の一層 g" },
+    ],
+    memorizeTip:
+      "サイズやウェイトを上げて線の先端を見る。すべての画端が丸く処理された優しいラウンド系なら Nunito。",
   },
 
   // =========================================================
-  // 欧文 × 知っておきたいフォント（10 書体）
+  // 欧文 × 知っておきたいフォント（16 書体）
   // =========================================================
   {
     id: "jost",
@@ -443,24 +460,10 @@ export const FONTS = [
     weightInfo: "Variable 100–900",
     usage: "Louis Vuitton・Supreme・OMEGA・VW 等で有名な Futura の造形を学ぶ定番",
     previewText: "Futura Heritage — Aa Gg M N V W",
-    features:
-      "20 世紀最高峰の幾何学サンセリフ「Futura」の設計思想を現代向けに再構築した書体（旧名 Futura Renner）。高級ブランドや建築・ロゴの王道造形を学べます。",
     watchPoints: [
-      {
-        glyph: "a",
-        label: "Futura 譲りの一層 a",
-        note: "真円と直線だけで作る 1 階建ての a。高いアセンダーと相まって洗練された印象。",
-      },
-      {
-        glyph: "A",
-        label: "鋭く尖る三角形の頂点",
-        note: "A・M・N・V・W の先端が平らに切られず、針のように鋭く尖る。",
-      },
-      {
-        glyph: "j",
-        label: "まっすぐ降りて曲がらない j",
-        note: "余計な飾りを削いだバウハウス的な幾何学美学が細部に宿る。",
-      },
+      { glyph: "a", label: "Futura 譲りの一層 a" },
+      { glyph: "A", label: "鋭く尖る三角形の頂点" },
+      { glyph: "j", label: "まっすぐ降りて曲がらない j" },
     ],
     memorizeTip:
       "「一層 a」「真円の o」「A・M・N・W が鋭く尖る」Futura 譲りの王道幾何学サンセリフなら Jost。",
@@ -478,24 +481,10 @@ export const FONTS = [
     weightInfo: "Variable 400–900",
     usage: "映画ポスター・高級ホテル・美術館・ファンタジー作品のタイトル（Trajan 系譜）",
     previewText: "IMPERIAL ROMAN INSCRIPTION",
-    features:
-      "古代ローマのトラヤヌス帝記念柱の碑文（Trajan）に着想を得た威厳あるセリフ体。映画タイトルや高級ブランドのロゴで王道の「荘厳さ」を生みます。",
     watchPoints: [
-      {
-        glyph: "Q",
-        label: "石碑に刻んだような長い尾",
-        note: "ローマ碑文（キャピタリス・モヌメンタリス）の象徴である雄大な Q の尾。",
-      },
-      {
-        glyph: "A",
-        label: "すべて大文字（スモールキャップス）",
-        note: "小文字も小型の大文字で組まれ、荘厳でクラシカルな見出しになる。",
-      },
-      {
-        glyph: "O",
-        label: "ゆったり広がる真円プロポーション",
-        note: "現代的な縦長ではなく、古典ローマ比率に基づく堂々とした丸み。",
-      },
+      { glyph: "Q", label: "石碑に刻んだような雄大な尾" },
+      { glyph: "A", label: "すべて大文字（スモールキャップス）" },
+      { glyph: "O", label: "古典ローマ比率の真円プロポーション" },
     ],
     memorizeTip:
       "「すべて大文字のローマ碑文セリフ」＋「雄大な Q の尾」が見えたら即 Cinzel（映画ポスター定番 Trajan の系譜）。",
@@ -513,27 +502,55 @@ export const FONTS = [
     weightInfo: "400（極太単一ウェイト）",
     usage: "ファッション誌表紙・ポスター・広告キャッチ・エディトリアル見出し",
     previewText: "Bold Poster Headline — Aa Gg Qq",
-    features:
-      "19 世紀の英国・フランスの広告ポスターで使われた「ファットフェイス」を現代化した極太ディスプレイ書体。圧倒的な太さと極細ヘアラインの対比が鮮烈です。",
     watchPoints: [
-      {
-        glyph: "O",
-        label: "極太の縦画 × 極細の横画",
-        note: "ウェイト 400 の標準状態からすでに極太で、紙面を一瞬で支配する迫力。",
-      },
-      {
-        glyph: "a",
-        label: "巨大な丸玉（ボールターミナル）",
-        note: "a・c・r の先端がふくよかに膨らみ、艶やかでポップな華がある。",
-      },
-      {
-        glyph: "Q",
-        label: "ボリューム満点の曲線尾",
-        note: "太い塊と細い線が劇的に切り替わるポスター書体の醍醐味。",
-      },
+      { glyph: "O", label: "極太の縦画 × 極細の横画" },
+      { glyph: "a", label: "大きく膨らむ丸玉（ボールターミナル）" },
+      { glyph: "Q", label: "ボリューム満点の曲線尾" },
     ],
     memorizeTip:
       "標準状態からいきなり「極太＋極細ヘアライン＋大きな丸玉」の雑誌表紙系ファットフェイスなら Abril Fatface。",
+  },
+  {
+    id: "dm-serif-display",
+    category: "latin",
+    mode: "essential",
+    name: "DM Serif Display",
+    family: "DM Serif Display",
+    googleSpec: "DM+Serif+Display:ital@0;1",
+    classification: "モダン・ディスプレイ・セリフ",
+    designer: "Colophon Foundry",
+    year: 2019,
+    weightInfo: "400（単一ウェイト / Italic あり）",
+    usage: "現代カルチャー誌・ラグジュアリーブランド・見出しロゴで急増中の定番",
+    previewText: "Modern Culture Magazine — Aa Gg Qq",
+    watchPoints: [
+      { glyph: "O", label: "鋭く明快な高コントラスト" },
+      { glyph: "a", label: "Abril より締まった洗練ボール" },
+      { glyph: "g", label: "現代的でクリアな二層 g" },
+    ],
+    memorizeTip:
+      "Abril Fatface より引き締まってシャープ、Instrument Serif より横幅がゆったりした現代の雑誌見出しセリフなら DM Serif Display。",
+  },
+  {
+    id: "instrument-serif",
+    category: "latin",
+    mode: "essential",
+    name: "Instrument Serif",
+    family: "Instrument Serif",
+    googleSpec: "Instrument+Serif:ital@0;1",
+    classification: "コンデンスド・エディトリアル・セリフ",
+    designer: "Rodrigo Fuenzalida",
+    year: 2023,
+    weightInfo: "400（単一ウェイト / Italic あり）",
+    usage: "現代ファッション・ギャラリー・建築・洗練ブランドロゴの大人気書体",
+    previewText: "Tall Gallery Editorial — Aa Ee Gg",
+    watchPoints: [
+      { glyph: "O", label: "ほっそり背の高い長体セリフ" },
+      { glyph: "a", label: "コンパクトに締まった横幅" },
+      { glyph: "g", label: "縦に伸びる都会的な二層 g" },
+    ],
+    memorizeTip:
+      "セリフ体の中で一際「細長く背が高い（コンデンスド）」洗練された現代ギャラリー系なら Instrument Serif。",
   },
   {
     id: "cormorant-garamond",
@@ -548,27 +565,13 @@ export const FONTS = [
     weightInfo: "300–700",
     usage: "ラグジュアリーブランド・ブライダル・香水・美術館ポスターの定番",
     previewText: "Delicate Luxury — Aa Ee Gg Qq",
-    features:
-      "Garamond に着想を得つつ、大きな見出しで最も美しく見えるよう極めて繊細に再設計されたディスプレイ書体。優美で洗練された高級感を演出します。",
     watchPoints: [
-      {
-        glyph: "e",
-        label: "細身で繊細な古典フォルム",
-        note: "通常の本文セリフより線が細く引き締まり、優雅な縦長感がある。",
-      },
-      {
-        glyph: "R",
-        label: "鋭く伸びるセリフと長い脚",
-        note: "アセンダー・ディセンダーが長く、余白のある上品な組版に映える。",
-      },
-      {
-        glyph: "a",
-        label: "繊細な強弱とシャープな先端",
-        note: "Lora や Fraunces より明らかに細身で、香水やブライダルのような気品がある。",
-      },
+      { glyph: "e", label: "極細で繊細な古典フォルム" },
+      { glyph: "R", label: "鋭く伸びるセリフと長い脚" },
+      { glyph: "a", label: "繊細な強弱とシャープな先端" },
     ],
     memorizeTip:
-      "セリフ体の中で「一際細身で繊細・長い縦の伸び・優雅な高級感」があれば Cormorant Garamond。",
+      "線が極めて繊細で、アセンダー・ディセンダーが長く優雅な高級古典セリフなら Cormorant Garamond。",
   },
   {
     id: "raleway",
@@ -583,24 +586,10 @@ export const FONTS = [
     weightInfo: "Variable 100–900",
     usage: "ブランドロゴ・建築・ファッション・イベント見出しの定番",
     previewText: "Architectural Elegance — Ww Mm Aa",
-    features:
-      "もともとは極細のディスプレイ書体として設計された、上品で個性的な幾何学サンセリフ。独特の「W」がデザイナーの間で有名です。",
     watchPoints: [
-      {
-        glyph: "W",
-        label: "中央が交差する独特の W",
-        note: "2 つの V が重なってクロスする W は Raleway 最大のサイン。一発で見抜ける。",
-      },
-      {
-        glyph: "l",
-        label: "足元がわずかに跳ねる小文字 l",
-        note: "単純な縦棒ではなく、右下に小さなカーブのしっぽが付く。",
-      },
-      {
-        glyph: "a",
-        label: "シャープで端正な二層 a",
-        note: "Jost（一層 a）や Josefin Sans より現代的で、薄いウェイトが特に美しい。",
-      },
+      { glyph: "W", label: "中央が交差する独特の W" },
+      { glyph: "l", label: "足元がわずかに跳ねる小文字 l" },
+      { glyph: "a", label: "シャープで端正な二層 a" },
     ],
     memorizeTip:
       "まず「W / w」を見る。真ん中で 2 本の線がクロスする交差型の W が見えたら 100% Raleway。",
@@ -618,62 +607,34 @@ export const FONTS = [
     weightInfo: "Variable 100–700",
     usage: "カフェ・コスメ・雑貨・1920 年代アール・デコ調ブランディング",
     previewText: "Art Deco Vintage — Aa Ee Gg Mm",
-    features:
-      "1920 年代の Kabel や Futura に着想を得た、ヴィンテージ感あふれる幾何学サンセリフ。小文字が低く、独特の軽やかさとレトロな上品さがあります。",
     watchPoints: [
-      {
-        glyph: "e",
-        label: "斜めに傾いた横棒の e",
-        note: "水平ではなく右上がりに傾く e のクロスバーは、Kabel 譲りの象徴的ディテール。",
-      },
-      {
-        glyph: "a",
-        label: "極端に低い小文字（エックスハイト）",
-        note: "大文字に対して小文字がかなり小さく、レトロで優雅なリズムを生む。",
-      },
-      {
-        glyph: "M",
-        label: "鋭く尖るアール・デコ風の頂点",
-        note: "Jost より軽やかで装飾的なヴィンテージ感が漂う。",
-      },
+      { glyph: "e", label: "右上がりに傾いた横棒の e" },
+      { glyph: "a", label: "極端に低い小文字（エックスハイト）" },
+      { glyph: "M", label: "鋭く尖るアール・デコ風の頂点" },
     ],
     memorizeTip:
       "幾何学サンセリフで「小文字 e の横棒が右上がりに傾いている」＋「小文字がとても低い」なら Josefin Sans。",
   },
   {
-    id: "oswald",
+    id: "syne",
     category: "latin",
     mode: "essential",
-    name: "Oswald",
-    family: "Oswald",
-    googleSpec: "Oswald:wght@200..700",
-    classification: "コンデンスド・ゴシック",
-    designer: "Vernon Adams",
-    year: 2011,
-    weightInfo: "Variable 200–700",
-    usage: "新聞見出し・スポーツ・音楽ポスター・雑誌タイトル（Alternate Gothic 系）",
-    previewText: "Condensed News & Sport — Aa Oo Gg",
-    features:
-      "クラシックな新聞・ポスター書体 Alternate Gothic をデジタル向けに再設計した長体サンセリフ。小文字も揃う実用的なコンデンスドの定番です。",
+    name: "Syne",
+    family: "Syne",
+    googleSpec: "Syne:wght@400..800",
+    classification: "アバンギャルド・ディスプレイ",
+    designer: "Bonjour Monde（フランス現代アートセンター発）",
+    year: 2020,
+    weightInfo: "Variable 400–800",
+    usage: "現代アート展示・音楽フェス・ファッション・実験的ポスターの定番",
+    previewText: "Avant-Garde Art Poster — Aa Gg Mm",
     watchPoints: [
-      {
-        glyph: "O",
-        label: "極端に縦長・直線的な側面",
-        note: "左右の線がほぼ垂直に落ちる狭い横幅。他書体より明らかにスリム。",
-      },
-      {
-        glyph: "a",
-        label: "小文字も使える長体（Bebas との違い）",
-        note: "Bebas Neue と違い小文字がしっかりあり、a は二層、g は一層。",
-      },
-      {
-        glyph: "e",
-        label: "縦に長い狭いカウンター",
-        note: "狭いスペースに見出しを力強く詰め込めるポスター向きの骨格。",
-      },
+      { glyph: "O", label: "横にぐっと広がったワイド幅" },
+      { glyph: "a", label: "クセのあるアート系幾何学カーブ" },
+      { glyph: "g", label: "個性的で横広な一層 g" },
     ],
     memorizeTip:
-      "知っておきたいモードの中で「圧倒的に細長いコンデンスド・サンセリフ（小文字あり）」なら即 Oswald。",
+      "ウェイトを上げるほど極端に横に広がり、現代アートや音楽ポスターのようなエッジの効いた個性が出たら Syne。",
   },
   {
     id: "arvo",
@@ -688,24 +649,10 @@ export const FONTS = [
     weightInfo: "400 / 700",
     usage: "看板・雑誌見出し・スポーツ・アウトドア・クラフト系ブランド（Rockwell 系譜）",
     previewText: "Geometric Slab Serif — Aa Hh Rr",
-    features:
-      "Rockwell や Clarendon に連なる、均等な厚みの四角いスラブ（板状）セリフ書体。力強く親しみやすい、ポスターや見出しの重要ジャンルです。",
     watchPoints: [
-      {
-        glyph: "H",
-        label: "四角く均等な板状セリフ",
-        note: "足元に長方形のブロックのような分厚いスラブセリフがしっかり付く。",
-      },
-      {
-        glyph: "O",
-        label: "ほぼ均一な線幅（低コントラスト）",
-        note: "Abril や Cormorant と違い、縦画と横画の太さの差がほとんどない。",
-      },
-      {
-        glyph: "a",
-        label: "幾何学的で力強い骨格",
-        note: "丸みのあるボウルと直線的な板セリフの組み合わせがモダンで実直。",
-      },
+      { glyph: "H", label: "四角く均等な板状セリフ" },
+      { glyph: "O", label: "ほぼ均一な線幅（低コントラスト）" },
+      { glyph: "a", label: "幾何学的で力強い骨格" },
     ],
     memorizeTip:
       "「線幅がほぼ均一」＋「四角く分厚い板状セリフ（スラブ）」が見えたら即 Arvo。",
@@ -723,27 +670,35 @@ export const FONTS = [
     weightInfo: "Variable 400–700",
     usage: "雑誌記事・ブランドストーリー・エッセイ・書籍エディトリアル定番",
     previewText: "Contemporary Editorial — Aa Ee Gg",
-    features:
-      "筆致を感じさせる柔らかなカーブと端正なセリフを組み合わせた現代的セリフ体。上品で読みやすく、エディトリアルデザインの定番として広く使われます。",
     watchPoints: [
-      {
-        glyph: "a",
-        label: "筆で払ったような涙滴の先端",
-        note: "Abril のような大きな丸玉ではなく、滑らかで落ち着いた涙滴型。",
-      },
-      {
-        glyph: "g",
-        label: "伸びやかなカリグラフィー曲線",
-        note: "左右非対称の柔らかなカーブが、現代的で知的な温かみを生む。",
-      },
-      {
-        glyph: "e",
-        label: "本文向けの自然な太さと強弱",
-        note: "Cormorant より本文向きにしっかり太く、Fraunces より端正でクセが少ない。",
-      },
+      { glyph: "a", label: "筆で払ったような涙滴の先端" },
+      { glyph: "g", label: "伸びやかなカリグラフィー曲線" },
+      { glyph: "e", label: "本文向けの穏やかな強弱" },
     ],
     memorizeTip:
-      "セリフ体の中で「最もバランス良く端正で、Cormorant よりしっかり、Fraunces より素直」な現代エディトリアル書体なら Lora。",
+      "Newsreader より少し曲線的で温かみがあり、Cormorant よりしっかり太い現代エディトリアル書体なら Lora。",
+  },
+  {
+    id: "newsreader",
+    category: "latin",
+    mode: "essential",
+    name: "Newsreader",
+    family: "Newsreader",
+    googleSpec:
+      "Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800",
+    classification: "現代エディトリアル・セリフ",
+    designer: "Production Type",
+    year: 2021,
+    weightInfo: "Variable 200–800",
+    usage: "現代の高級新聞・ジャーナリズム・出版・洗練された長文メディア定番",
+    previewText: "Long-Form Journalism — Aa Ee Gg",
+    watchPoints: [
+      { glyph: "e", label: "知的に引き締まった新聞セリフ" },
+      { glyph: "g", label: "端正で均整の取れた二層 g" },
+      { glyph: "a", label: "Lora よりシャープで直線的なキレ" },
+    ],
+    memorizeTip:
+      "Lora よりわずかに引き締まってシャープ、現代のクオリティペーパー（高級紙）のように知的で端正な本文セリフなら Newsreader。",
   },
   {
     id: "fraunces",
@@ -758,31 +713,80 @@ export const FONTS = [
     weightInfo: "Variable 100–900",
     usage: "クラフト食品・コスメ・現代パッケージ・カフェロゴ（Cooper Black / Windsor 系譜）",
     previewText: "Soft Retro Branding — Aa Bb Gg Qq",
-    features:
-      "Cooper Black や Windsor といった愛嬌ある名作ソフトセリフの系譜を引く現代書体。丸みを帯びたセリフと温かな揺らぎが、近年のブランディングで大流行しています。",
     watchPoints: [
-      {
-        glyph: "a",
-        label: "ぽってり丸みを帯びたソフトな曲線",
-        note: "セリフの角が尖らずふっくら丸まっており、温かく愛嬌がある。",
-      },
-      {
-        glyph: "e",
-        label: "表情豊かな揺らぎとコントラスト",
-        note: "ウェイトを上げると Cooper Black のようなレトロでポップな迫力が出る。",
-      },
-      {
-        glyph: "g",
-        label: "ふくよかで個性的な二層 g",
-        note: "端正な Lora や繊細な Cormorant と比べ、明らかに有機的で親しみやすい造形。",
-      },
+      { glyph: "a", label: "ぽってり丸みを帯びたソフトな曲線" },
+      { glyph: "e", label: "温かな揺らぎと強いメリハリ" },
+      { glyph: "g", label: "ふくよかで愛嬌のある二層 g" },
     ],
     memorizeTip:
       "セリフの角がふっくら丸く、レトロで温かみのある「ソフトセリフ」（太くすると Cooper Black 風）なら Fraunces。",
   },
+  {
+    id: "great-vibes",
+    category: "latin",
+    mode: "essential",
+    name: "Great Vibes",
+    family: "Great Vibes",
+    googleSpec: "Great+Vibes",
+    classification: "フォーマル・カリグラフィー",
+    designer: "TypeSETit",
+    year: 2012,
+    weightInfo: "400（単一ウェイト）",
+    usage: "結婚式招待状・高級スイーツ・香水・ブライダルロゴの王道筆記体",
+    previewText: "Wedding & Patisserie — Aa Bb Gg",
+    watchPoints: [
+      { glyph: "G", label: "大きく優雅にループする装飾大文字" },
+      { glyph: "a", label: "右に傾いた繊細なカリグラフィー" },
+      { glyph: "f", label: "流れるように繋がるフォーマル筆記" },
+    ],
+    memorizeTip:
+      "結婚式の招待状や高級洋菓子のように優雅で繊細なフォーマル筆記体（大きな飾り大文字）なら Great Vibes。",
+  },
+  {
+    id: "caveat",
+    category: "latin",
+    mode: "essential",
+    name: "Caveat",
+    family: "Caveat",
+    googleSpec: "Caveat:wght@400..700",
+    classification: "カジュアル手書きスクリプト",
+    designer: "Pablo Impallari",
+    year: 2015,
+    weightInfo: "Variable 400–700",
+    usage: "カフェ黒板・手書きメモ演出・雑貨パッケージ・広告のアクセント",
+    previewText: "Handwritten Note — Aa Bb Gg Qq",
+    watchPoints: [
+      { glyph: "a", label: "サインペン風の軽やかな手書き" },
+      { glyph: "g", label: "力を抜いて書いた自然な揺らぎ" },
+      { glyph: "Q", label: "繋がりすぎない読みやすい手書き感" },
+    ],
+    memorizeTip:
+      "Great Vibes のようなフォーマル筆記ではなく、ノートやカフェ黒板にペンでさらっと書いたような手書き体なら Caveat。",
+  },
+  {
+    id: "courier-prime",
+    category: "latin",
+    mode: "essential",
+    name: "Courier Prime",
+    family: "Courier Prime",
+    googleSpec: "Courier+Prime:ital,wght@0,400;0,700;1,400;1,700",
+    classification: "タイプライター書体（Courier 系譜）",
+    designer: "Alan Dague-Greene",
+    year: 2013,
+    weightInfo: "400 / 700",
+    usage: "映画脚本・ZINE・インディーズ出版・レトロ雑貨パッケージの定番",
+    previewText: "INT. COFFEE SHOP - DAY 0123",
+    watchPoints: [
+      { glyph: "i", label: "全文字おなじ幅（タイプライター等幅）" },
+      { glyph: "a", label: "丸い先端のクラシカルな細スラブ" },
+      { glyph: "R", label: "映画脚本でおなじみの Courier 骨格" },
+    ],
+    memorizeTip:
+      "「全文字が同じ幅」かつ「細身で丸端のレトロなタイプライター書体（映画脚本の定番）」なら Courier Prime。",
+  },
 
   // =========================================================
-  // 和文 × 超有名なフォント（10 書体）
+  // 和文 × 超有名なフォント（13 書体）
   // =========================================================
   {
     id: "noto-sans-jp",
@@ -797,24 +801,10 @@ export const FONTS = [
     weightInfo: "Variable 100–900",
     usage: "Web・アプリ・印刷・映像字幕まで幅広く使われる標準角ゴシック（源ノ角ゴシック系）",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "国内外のあらゆる媒体で最も広く使われる定番角ゴシック。クセが少なく均整の取れた字形が、和文ゴシックを見分ける基準になります。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "基準になる標準かな",
-        note: "懐が適度に広く、Zen Kaku Gothic New よりわずかにふっくらした均整。",
-      },
-      {
-        glyph: "永",
-        label: "均一で素直な角ゴシック",
-        note: "装飾のない直線的な先端で、ウェイト 100–900 を滑らかに変化させられる。",
-      },
-      {
-        glyph: "が",
-        label: "調和重視の自然な濁点",
-        note: "BIZ UDPGothic ほど濁点が強調されず、全体になじむバランス。",
-      },
+      { glyph: "あ", label: "基準になる均整の取れた標準かな" },
+      { glyph: "永", label: "均一で素直な角ゴシック" },
+      { glyph: "が", label: "全体調和重視の自然な濁点" },
     ],
     memorizeTip:
       "角ゴシックの基準。「クセがなく見慣れた標準バランス＋100〜900 まで滑らかに太さが変わる」なら Noto Sans JP。",
@@ -832,27 +822,13 @@ export const FONTS = [
     weightInfo: "Variable 200–900",
     usage: "書籍・記事・企業サイト・広告全般の定番明朝（源ノ明朝系）",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "モダンで端正な標準明朝体。横画とうろこのバランスが現代的に整理され、画面でも紙面でも安定した読みやすさを持ちます。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "整った現代的なうろこ",
-        note: "均質に整理された三角うろこ。BIZ UDPMincho より横画が繊細で細い。",
-      },
-      {
-        glyph: "あ",
-        label: "漢字と大きさが揃うモダンかな",
-        note: "Shippori Mincho ほど小ぶり・古典的ではなく、すっきり現代的な大きさ。",
-      },
-      {
-        glyph: "明",
-        label: "広く均整の取れた懐",
-        note: "200〜900 のウェイト変化が滑らかで、記事から見出しまで万能に使える。",
-      },
+      { glyph: "永", label: "整った現代的な三角うろこ" },
+      { glyph: "あ", label: "漢字と大きさが揃うモダンかな" },
+      { glyph: "明", label: "広く均整の取れた懐" },
     ],
     memorizeTip:
-      "明朝体 3 種のうち「横画はしっかり細く、かなは古典すぎず現代的で均整がある」なら Noto Serif JP。",
+      "明朝体の現代スタンダード。「横画はしっかり細く、かなは古典すぎず現代的で均整がある」なら Noto Serif JP。",
   },
   {
     id: "biz-udpgothic",
@@ -867,24 +843,10 @@ export const FONTS = [
     weightInfo: "400 / 700",
     usage: "Windows 標準搭載・自治体・ビジネス資料・公共サインの超定番",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "国内最大手フォントメーカー・モリサワが開発したユニバーサルデザイン（UD）ゴシック。誤読しにくさと視認性を最優先した実直な設計です。",
     watchPoints: [
-      {
-        glyph: "が",
-        label: "大きくはっきりした濁点",
-        note: "濁点・半濁点が大きく離れて配置され、小サイズでも判読しやすい。",
-      },
-      {
-        glyph: "永",
-        label: "広く開いた懐と隙間",
-        note: "画同士の間隔にゆとりがあり、文字が黒く潰れにくい UD 構造。",
-      },
-      {
-        glyph: "あ",
-        label: "端正で機能的な UD かな",
-        note: "はらいの端がすっきり切られ、ビジネス資料らしい誠実な印象。",
-      },
+      { glyph: "が", label: "大きくはっきり離れた濁点" },
+      { glyph: "永", label: "広く開いた懐と隙間" },
+      { glyph: "あ", label: "端正で機能的な UD かな" },
     ],
     memorizeTip:
       "角ゴシックで「懐が広く、濁点がはっきり大きく、機能的で実直な印象（400 / 700）」なら BIZ UDPGothic。",
@@ -902,24 +864,10 @@ export const FONTS = [
     weightInfo: "400 / 700",
     usage: "Windows 標準搭載・プレゼン・公共案内・画面向け文書の定番 UD 明朝",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "モリサワによるユニバーサルデザイン明朝。従来の明朝体より横画を太めに設計し、画面や小さいサイズでもかすれにくくしています。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "太めに設計された横画",
-        note: "Noto Serif JP や Shippori Mincho より横線がはっきり太く、縦横差が穏やか。",
-      },
-      {
-        glyph: "あ",
-        label: "うろこ・装飾を抑えたかな",
-        note: "過度な装飾を削ぎ落とし、視認性を優先した明快なフォルム。",
-      },
-      {
-        glyph: "が",
-        label: "明瞭で大きな濁点",
-        note: "明朝体ながら UD 設計らしく濁点・半濁点がくっきり見やすい。",
-      },
+      { glyph: "永", label: "太めに設計されたかすれない横画" },
+      { glyph: "あ", label: "うろこ・装飾を抑えたかな" },
+      { glyph: "が", label: "明瞭で大きな濁点" },
     ],
     memorizeTip:
       "明朝体の中で「横画が明らかに太く、うろこが控えめでかすれない」のが BIZ UDPMincho の決定的な目印。",
@@ -937,24 +885,10 @@ export const FONTS = [
     weightInfo: "100 / 400 / 700 / 800",
     usage: "LINE 公式ブランドフォント・現代コーポレートデザインの代表格",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "LINE が公式ブランド書体としてフォントワークスと共同開発したコーポレートフォント。幾何学的な明快さに、角をほんのり丸めた親しみやすさを併せ持ちます。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "角にわずかな丸みのある幾何学骨格",
-        note: "丸ゴシックほど丸くなく、角ゴシックほど硬くない絶妙な角の丸み。",
-      },
-      {
-        glyph: "あ",
-        label: "大きく明るく現代的なかな",
-        note: "LINE のブランドロゴと同じ幾何学的なカーブと親しみやすさがある。",
-      },
-      {
-        glyph: "の",
-        label: "すっきり均整の取れたカーブ",
-        note: "サイズを上げて角を見ると、ほんのり丸まった現代ブランド書体らしさが分かる。",
-      },
+      { glyph: "永", label: "角にほんのり丸みのある幾何学骨格" },
+      { glyph: "あ", label: "明るく親しみやすいブランドかな" },
+      { glyph: "の", label: "角ゴシックと丸ゴシックの中間感" },
     ],
     memorizeTip:
       "角ゴシックと丸ゴシックのちょうど中間。「幾何学的ですっきりしているのに、角がわずかに丸く親しみやすい」なら LINE Seed JP。",
@@ -972,27 +906,34 @@ export const FONTS = [
     weightInfo: "400–800",
     usage: "小説・映画ポスター・エッセイ・和モダン広告で圧倒的人気の築地体明朝",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "東京築地活版製造所の五号系活字をベースにした「しっぽり明朝」。文芸書のような情緒と柔らかな品格で、近年のデザイン界で定番化しました。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "小ぶりで優雅なオールドかな",
-        note: "漢字に対してかなが少し小ぶりで、丸みと抑揚が豊かな築地体風の字形。",
-      },
-      {
-        glyph: "の",
-        label: "筆の入りと抜きを感じる曲線",
-        note: "始まりと終わりの線に温かな抑揚があり、小説の紙面のような情緒が出る。",
-      },
-      {
-        glyph: "永",
-        label: "活版印刷の温もりが残るうろこ",
-        note: "Noto Serif JP より角が穏やかで、古典活字の優しい味わいが漂う。",
-      },
+      { glyph: "あ", label: "小ぶりで優雅なオールドかな" },
+      { glyph: "の", label: "筆の入りと抜きを感じる曲線" },
+      { glyph: "永", label: "活版印刷の温もりが残るうろこ" },
     ],
     memorizeTip:
       "明朝体の中で「かなが少し小ぶりで情緒があり、活版印刷のような柔らかさ」があれば Shippori Mincho。",
+  },
+  {
+    id: "m-plus-1p",
+    category: "japanese",
+    mode: "famous",
+    name: "M PLUS 1p",
+    family: "M PLUS 1p",
+    googleSpec: "M+PLUS+1p:wght@100;300;400;500;700;800;900",
+    classification: "モダン角ゴシック体（M+ 系）",
+    designer: "森下浩司 (M+ FONTS)",
+    year: 2016,
+    weightInfo: "100–900",
+    usage: "広告・Web・UI・印刷物で広く親しまれる国産定番角ゴシック",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "あ", label: "ふところが広く明るい現代かな" },
+      { glyph: "永", label: "軽快でスッキリした角ゴシック" },
+      { glyph: "の", label: "Noto Sans JP よりやや親しみやすい丸み" },
+    ],
+    memorizeTip:
+      "Noto Sans JP よりわずかに軽やかで明るく、Zen Kaku Gothic New より懐が広い定番角ゴシックなら M PLUS 1p。",
   },
   {
     id: "m-plus-rounded-1c",
@@ -1007,27 +948,13 @@ export const FONTS = [
     weightInfo: "100–900",
     usage: "動画テロップ・アプリ・カフェ看板・案内表示の超定番丸ゴシック",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "日本のオープンソース書体 M+ をベースにした定番丸ゴシック。文字のふところが広く、明るくポップで親しみやすい丸みが特徴です。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "広い懐とコロンとした丸み",
-        note: "Zen Maru Gothic より横幅・懐が広く、可愛く親しみやすい丸み。",
-      },
-      {
-        glyph: "永",
-        label: "しっかり丸い終端",
-        note: "ウェイトを太くすると、丸ゴシック特有のぽってりした存在感が際立つ。",
-      },
-      {
-        glyph: "の",
-        label: "大きく開いた明るいカーブ",
-        note: "動画テロップや広告でよく見かける、カジュアルで親近感のある形。",
-      },
+      { glyph: "あ", label: "広い懐とコロンとした丸み" },
+      { glyph: "永", label: "太字で際立つぽってり丸端" },
+      { glyph: "の", label: "大きく開いた明るいカーブ" },
     ],
     memorizeTip:
-      "丸ゴシック 2 種のうち「懐が広くコロンと明るくポップ（特に太字でぽってり）」なら M PLUS Rounded 1c。",
+      "丸ゴシックの中で「懐が広くコロンと明るくポップ（ウェイト 100–900 対応）」なら M PLUS Rounded 1c。",
   },
   {
     id: "zen-kaku-gothic-new",
@@ -1042,27 +969,13 @@ export const FONTS = [
     weightInfo: "300–900",
     usage: "企業ブランド・広告・雑誌見出し・ファッション系デザインの定番角ゴシック",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "すっきりと端正な現代的角ゴシック。Noto Sans JP よりやや引き締まった洗練された骨格で、都会的で軽快なリズムを作ります。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "やや締まった洗練かな",
-        note: "Noto Sans JP や BIZ UDPGothic より懐がわずかに締まり、スタイリッシュ。",
-      },
-      {
-        glyph: "永",
-        label: "クリーンな起筆・終筆",
-        note: "余計な出っ張りを抑えたシャープで直線的な角ゴシック。",
-      },
-      {
-        glyph: "の",
-        label: "軽やかで都会的なカーブ",
-        note: "文章で並べると、標準ゴシックよりすっきり洗練された印象になる。",
-      },
+      { glyph: "あ", label: "やや締まった洗練かな" },
+      { glyph: "永", label: "余計な出っ張りのないシャープな角" },
+      { glyph: "の", label: "軽やかで都会的なカーブ" },
     ],
     memorizeTip:
-      "角ゴシックで Noto Sans JP より「かなが少し締まって洗練され、都会的にシャープ」なら Zen Kaku Gothic New。",
+      "角ゴシックで Noto Sans JP や M PLUS 1p より「かなが締まって洗練され、都会的にシャープ」なら Zen Kaku Gothic New。",
   },
   {
     id: "zen-maru-gothic",
@@ -1077,27 +990,55 @@ export const FONTS = [
     weightInfo: "300–900",
     usage: "雑貨・美容・ライフスタイル誌・パッケージの定番丸ゴシック",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "画の角や先端を自然に丸めた上品な丸ゴシック。丸みがありながらも骨格がスマートで、落ち着いた大人っぽい柔らかさを保ちます。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "細身でスマートな丸み",
-        note: "M PLUS Rounded 1c より骨格が締まっており、上品で落ち着いた丸ゴシック。",
-      },
-      {
-        glyph: "永",
-        label: "控えめに丸められた先端",
-        note: "丸みがありつつも文字の形がスマートで、子どもっぽくなりすぎない。",
-      },
-      {
-        glyph: "の",
-        label: "しなやかで優雅な曲線",
-        note: "ポップさより優しさ・繊細さが前に出る丸ゴシック。",
-      },
+      { glyph: "あ", label: "細身でスマートな大人の丸み" },
+      { glyph: "永", label: "控えめに丸められた端正な先端" },
+      { glyph: "の", label: "しなやかで優雅な曲線" },
     ],
     memorizeTip:
       "丸ゴシックで「M PLUS Rounded 1c より細身で懐が締まり、上品で大人っぽい」なら Zen Maru Gothic。",
+  },
+  {
+    id: "sawarabi-mincho",
+    category: "japanese",
+    mode: "famous",
+    name: "Sawarabi Mincho",
+    family: "Sawarabi Mincho",
+    googleSpec: "Sawarabi+Mincho",
+    classification: "シンプル明朝体（さわらび明朝）",
+    designer: "mshio",
+    year: 2016,
+    weightInfo: "400（単一ウェイト）",
+    usage: "Web 記事・印刷物・資料で古くから定番の軽やかなフリー明朝",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "永", label: "控えめで簡素なうろこ" },
+      { glyph: "あ", label: "素朴ですっきり軽やかなかな" },
+      { glyph: "の", label: "装飾を抑えた淡白な明朝ライン" },
+    ],
+    memorizeTip:
+      "Noto Serif JP や Shippori Mincho より線がすっきり素朴で、単一ウェイトの軽やかな明朝体なら Sawarabi Mincho。",
+  },
+  {
+    id: "kosugi-maru",
+    category: "japanese",
+    mode: "famous",
+    name: "Kosugi Maru",
+    family: "Kosugi Maru",
+    googleSpec: "Kosugi+Maru",
+    classification: "クラシック丸ゴシック（モトヤ系）",
+    designer: "モトヤ",
+    year: 2011,
+    weightInfo: "400（単一ウェイト）",
+    usage: "案内表示・テレビ字幕・Android 初期世代・公共サインで馴染みの丸ゴシック",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "あ", label: "少しクラシカルな丸ゴシックかな" },
+      { glyph: "永", label: "モトヤらしい素直で均等な骨格" },
+      { glyph: "の", label: "M PLUS や Zen より控えめな昔ながらの丸み" },
+    ],
+    memorizeTip:
+      "丸ゴシック 3 種のうち「単一ウェイトで少しレトロ・公共案内表示や旧字幕のような懐かしい丸ゴシック」なら Kosugi Maru。",
   },
   {
     id: "klee-one",
@@ -1112,31 +1053,17 @@ export const FONTS = [
     weightInfo: "400 / 600",
     usage: "教科書・手紙・絵本・映画字幕・和雑貨パッケージの定番",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "鉛筆やペンで丁寧に書いたような手書きの温もりを持つ教科書体風フォント。自然な筆致がひと目で伝わります。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "手書きの筆順が伝わるかな",
-        note: "硬筆で書いたような自然な入りと抜き、柔らかな傾きがある。",
-      },
-      {
-        glyph: "永",
-        label: "はね・とめ・はらいの筆致",
-        note: "ゴシックでも明朝でもない、教科書体（楷書）ならではの伸びやかな運筆。",
-      },
-      {
-        glyph: "り",
-        label: "軽やかに抜ける終筆",
-        note: "機械的な直線ではなく、人の手の温もりを感じる筆跡。",
-      },
+      { glyph: "あ", label: "手書きの筆順が伝わるかな" },
+      { glyph: "永", label: "はね・とめ・はらいの教科書体" },
+      { glyph: "り", label: "軽やかに抜ける硬筆の終筆" },
     ],
     memorizeTip:
       "超有名モードの中で唯一の教科書体。「はね・はらいの筆致と自然な右上がり」が見えたら即 Klee One。",
   },
 
   // =========================================================
-  // 和文 × 知っておきたいフォント（10 書体）
+  // 和文 × 知っておきたいフォント（15 書体）
   // =========================================================
   {
     id: "zen-old-mincho",
@@ -1151,24 +1078,10 @@ export const FONTS = [
     weightInfo: "400–900",
     usage: "文芸書の装丁・高級ブランド広告・新聞見出しの正統オールド明朝",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "伝統的な金属活字の筆致を受け継ぐオールド系明朝。鋭いうろこと緊張感ある抑揚が、古典的で凛とした佇まいを作ります。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "鋭く引き締まったうろこ",
-        note: "Kaisei Decol のような丸玉はなく、伝統活字らしいシャープな三角うろこ。",
-      },
-      {
-        glyph: "あ",
-        label: "凛と端正なオールドかな",
-        note: "古典的な抑揚を保ちつつ、洗練された緊張感がある。",
-      },
-      {
-        glyph: "明",
-        label: "太字でも崩れない強い抑揚",
-        note: "ウェイト 400–900 まで幅広く対応し、本文から見出しまで堂々と決まる。",
-      },
+      { glyph: "永", label: "鋭く引き締まった三角うろこ" },
+      { glyph: "あ", label: "凛と端正なオールドかな" },
+      { glyph: "明", label: "太字でも崩れない強い抑揚" },
     ],
     memorizeTip:
       "装飾のない正統派オールド明朝。Kaisei Decol の丸玉や Kaisei Tokumin の極太感ではなく「凛と鋭い古典明朝」なら Zen Old Mincho。",
@@ -1186,24 +1099,10 @@ export const FONTS = [
     weightInfo: "400 / 500 / 700",
     usage: "カフェ・コスメ・文芸装丁・女性誌・雑貨パッケージで人気の装飾明朝",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "明朝体のうろこや線の先端に小さな丸いドット飾りをあしらったデザイン明朝「解星デコル」。レトロで可憐な華やかさが魅力です。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "うろこの先端に付く丸い飾り",
-        note: "横画の右端や払いの先にコロンとした丸玉状のドットが付く最大の目印。",
-      },
-      {
-        glyph: "あ",
-        label: "レトロで愛らしい装飾かな",
-        note: "かなの起筆・終筆にも丸いアクセントがあり、アンティーク雑貨のような雰囲気。",
-      },
-      {
-        glyph: "明",
-        label: "サイズを上げると一目で分かるドット",
-        note: "少し拡大して画の端を見れば、他の明朝体と瞬時に区別できる。",
-      },
+      { glyph: "永", label: "うろこの先端に付く丸いドット飾り" },
+      { glyph: "あ", label: "レトロで愛らしい丸玉付きかな" },
+      { glyph: "明", label: "拡大すると一目で分かる丸装飾" },
     ],
     memorizeTip:
       "サイズを少し上げて画の先端を見る。うろこや払いの先に「小さな丸いドット飾り」が付いていれば即 Kaisei Decol。",
@@ -1221,24 +1120,10 @@ export const FONTS = [
     weightInfo: "400 / 500 / 700",
     usage: "雑誌見出し・ファッション広告・ブランドロゴ・書籍タイトル",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "伝統的な明朝体にモダンなエッジと広がりを加えた見出し明朝「解星オプティ」。洗練された広告・エディトリアルに映えます。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "大きく伸びやかなうろことハネ",
-        note: "Kaisei Decol の丸玉はなく、Zen Old Mincho よりモダンで張りのあるシルエット。",
-      },
-      {
-        glyph: "あ",
-        label: "ゆったり明るく伸びるかな",
-        note: "懐が広めで軽やかな曲線を描き、広告見出しに華を添える。",
-      },
-      {
-        glyph: "の",
-        label: "しなやかで現代的な太細の対比",
-        note: "Kaisei Tokumin ほど極太ではなく、上品なメリハリがある。",
-      },
+      { glyph: "永", label: "大きく張りのあるモダンなうろこ" },
+      { glyph: "あ", label: "ゆったり明るく伸びるかな" },
+      { glyph: "の", label: "上品で現代的な太細の対比" },
     ],
     memorizeTip:
       "解星シリーズ 3 種のうち「丸玉（Decol）がなく、特太（Tokumin）ほど重くない、モダンで伸びやかな見出し明朝」なら Kaisei Opti。",
@@ -1256,24 +1141,10 @@ export const FONTS = [
     weightInfo: "400 / 500 / 700 / 800",
     usage: "書籍の帯・映画タイトル・ポスター・強いキャッチコピーの定番スタイル",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "強いインパクトを生む特太見出し明朝「解星特太ミン」。重厚な縦画と力強いうろこが、映画タイトルや書籍帯のような存在感を放ちます。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "どっしり重厚なうろこと縦画",
-        note: "ウェイトを 700–800 に上げると、圧倒的な迫力の極太明朝になる。",
-      },
-      {
-        glyph: "明",
-        label: "黒みが強く力強い漢字の塊",
-        note: "Zen Old Mincho や Kaisei Opti より紙面での黒み・重厚感が強い。",
-      },
-      {
-        glyph: "あ",
-        label: "太さの中に品格を残すかな",
-        note: "太くてもゴシックにならず、明朝らしい鋭い入りと抑揚が際立つ。",
-      },
+      { glyph: "永", label: "どっしり重厚なうろこと縦画" },
+      { glyph: "明", label: "黒みが強く力強い漢字の塊" },
+      { glyph: "あ", label: "太さの中に品格を残すかな" },
     ],
     memorizeTip:
       "ウェイトを 700–800 に上げてみる。書籍帯や映画ポスターのように重厚な「特太明朝」の迫力が出たら Kaisei Tokumin。",
@@ -1291,24 +1162,10 @@ export const FONTS = [
     weightInfo: "400（単一ウェイト）",
     usage: "漫画のセリフ・絵本・レトロ広告・見出し（和文特有の重要ジャンル）",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "「漢字はゴシック体、かなは明朝体」で組む日本独自の伝統書体・アンチック体。漫画の吹き出しや絵本で誰もが親しんでいる重要ジャンルです。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "漢字は太めのゴシック体",
-        note: "漢字部分にはうろこがなく、均一な線幅の角ゴシックになっている。",
-      },
-      {
-        glyph: "あ",
-        label: "かなは柔らかな明朝体",
-        note: "漢字と対照的に、ひらがな・カタカナには明朝の抑揚と柔らかな筆致がある。",
-      },
-      {
-        glyph: "の",
-        label: "しっぽり系の小ぶりで優しいかな",
-        note: "Zen Antique よりかなが柔らかく温かみがあり、絵本や漫画に馴染む。",
-      },
+      { glyph: "永", label: "漢字は太めの角ゴシック" },
+      { glyph: "あ", label: "かなは柔らかな明朝体" },
+      { glyph: "の", label: "Zen Antique より穏やかで優しい曲線" },
     ],
     memorizeTip:
       "「漢字＝ゴシック、かな＝明朝」のアンチック体。Zen Antique より角や曲線が柔らかく穏やかなら Shippori Antique。",
@@ -1326,24 +1183,10 @@ export const FONTS = [
     weightInfo: "400（単一ウェイト）",
     usage: "漫画・昭和レトロポスター・書籍見出し・和風パッケージ",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "漢字がゴシック・かなが明朝の伝統的アンチック体。Shippori Antique に比べ、よりキリッとした金属活字風の硬質感と古典味があります。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "引き締まったゴシック漢字",
-        note: "漢字はゴシック、かなは明朝というアンチック構造がひと目で分かる。",
-      },
-      {
-        glyph: "あ",
-        label: "キリッと鋭いオールド明朝かな",
-        note: "Shippori Antique よりかなの起筆や折れがシャープで、古典的な緊張感がある。",
-      },
-      {
-        glyph: "の",
-        label: "メリハリの効いた伝統カーブ",
-        note: "昭和レトロな印刷物や引き締まった見出しによく似合う。",
-      },
+      { glyph: "永", label: "引き締まったゴシック漢字" },
+      { glyph: "あ", label: "キリッと鋭いオールド明朝かな" },
+      { glyph: "の", label: "メリハリの効いた伝統カーブ" },
     ],
     memorizeTip:
       "「漢字＝ゴシック、かな＝明朝」のアンチック体のうち、Shippori Antique より「かなの筆致がキリッとシャープで古典的」なら Zen Antique。",
@@ -1361,24 +1204,10 @@ export const FONTS = [
     weightInfo: "400（極太単一ウェイト）",
     usage: "ポスター・SNS バナー・広告キャッチ・動画サムネイルの超定番",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "極限まで太くフラットに設計されたインパクト抜群の極太ゴシック。現代のポスター・広告キャッチコピー・動画サムネイルで絶大な人気を誇ります。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "圧倒的な黒みと極太の直線",
-        note: "標準状態から超極太で、平たい（やや横長の）力強いプロポーション。",
-      },
-      {
-        glyph: "あ",
-        label: "隙間を極限まで詰めた太かな",
-        note: "RocknRoll One のような飛び跳ねた装飾はなく、重厚なブロック感がある。",
-      },
-      {
-        glyph: "の",
-        label: "どっしり安定した太帯カーブ",
-        note: "1 行に並べるだけで広告ポスターの主役になる圧倒的存在感。",
-      },
+      { glyph: "永", label: "圧倒的な黒みと極太の直線" },
+      { glyph: "あ", label: "隙間を極限まで詰めた太かな" },
+      { glyph: "の", label: "平たくどっしりした太帯カーブ" },
     ],
     memorizeTip:
       "最初から「圧倒的に超極太・やや横長でフラットなゴシック」なら即 Dela Gothic One。",
@@ -1396,27 +1225,34 @@ export const FONTS = [
     weightInfo: "300 / 400 / 500",
     usage: "カフェ・ナチュラル雑貨・女性誌・手芸・クラフト系パッケージ",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "手書きの柔らかな揺らぎを取り入れたナチュラル系丸ゴシック「キウイ丸」。ほっこりとした温かみと上品な可愛らしさが魅力です。",
     watchPoints: [
-      {
-        glyph: "あ",
-        label: "わずかに揺らぐ手書き感",
-        note: "通常の丸ゴシックより線が有機的に揺らいでおり、優しい手仕事感がある。",
-      },
-      {
-        glyph: "永",
-        label: "丸い先端と柔らかな払い",
-        note: "画の角が丸く、直線の硬さが抜けたナチュラルな漢字。",
-      },
-      {
-        glyph: "の",
-        label: "のびやかでほっこりした曲線",
-        note: "明朝でも極太でも毛筆でもない、柔らかく軽やかな丸ゴシック。",
-      },
+      { glyph: "あ", label: "わずかに揺らぐナチュラル手書き感" },
+      { glyph: "永", label: "丸い先端と柔らかな払い" },
+      { glyph: "の", label: "ほっこり軽やかな丸ゴシック曲線" },
     ],
     memorizeTip:
-      "知っておきたい和文の中で唯一の「軽やかで手書き感のある丸ゴシック」。ほっこりした雑貨・カフェ感があれば即 Kiwi Maru。",
+      "Hachi Maru Pop ほどゆる文字すぎず、整った骨格にほんのり手書き感があるナチュラル丸ゴシックなら Kiwi Maru。",
+  },
+  {
+    id: "zen-kurenaido",
+    category: "japanese",
+    mode: "essential",
+    name: "Zen Kurenaido",
+    family: "Zen Kurenaido",
+    googleSpec: "Zen+Kurenaido",
+    classification: "ペン字・手書き書体（紅道）",
+    designer: "吉本嘉喜男",
+    year: 2021,
+    weightInfo: "400（単一ウェイト）",
+    usage: "エッセイ装丁・カフェメニュー・手紙演出・手書き広告コピーの定番",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "あ", label: "細身のボールペン風手書きかな" },
+      { glyph: "永", label: "縦長で凛としたペン字の骨格" },
+      { glyph: "の", label: "さらりと伸びやかな細い一筆" },
+    ],
+    memorizeTip:
+      "Yuji Syuku（毛筆）ほど太細差がなく、細いボールペンや万年筆で縦長にさらりと書いた手書き文字なら Zen Kurenaido。",
   },
   {
     id: "yuji-syuku",
@@ -1431,24 +1267,10 @@ export const FONTS = [
     weightInfo: "400（単一ウェイト）",
     usage: "日本酒ラベル・和食ブランド・老舗ロゴ・和風ポスター・年賀状",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "書家・片岡佑之氏の直筆をもとに制作された本格的な筆文字書体。凛とした品格と自然な筆の抑揚で、和食・酒ラベル・和風ブランディングに欠かせません。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "本物の毛筆ならではの強弱とリズム",
-        note: "筆圧の変化・とめ・はね・はらいが生きた、本格的な書家の筆致。",
-      },
-      {
-        glyph: "あ",
-        label: "気品ある流れるような筆かな",
-        note: "均質な活字とは一線を画す、墨の勢いとリズムがある。",
-      },
-      {
-        glyph: "の",
-        label: "すっと抜ける毛筆の払い",
-        note: "和風ブランドや老舗の暖簾を思わせる、凛とした佇まい。",
-      },
+      { glyph: "永", label: "本物の毛筆ならではの強弱とリズム" },
+      { glyph: "あ", label: "気品ある流れるような筆かな" },
+      { glyph: "の", label: "すっと抜ける墨の払い" },
     ],
     memorizeTip:
       "本格的な「毛筆・筆文字」の書体。墨の勢いと筆圧の強弱が見えたら即 Yuji Syuku。",
@@ -1466,27 +1288,97 @@ export const FONTS = [
     weightInfo: "400（単一ウェイト）",
     usage: "テレビテロップ・イベントポスター・音楽・エンタメ・広告見出し",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
-    features:
-      "フォントワークスによるリズム感あふれるポップ書体「ロックンロール」。元気よく跳ねる画端と勢いのある造形で、テレビやエンタメ広告で定番です。",
     watchPoints: [
-      {
-        glyph: "永",
-        label: "勢いよく飛び出す角とハネ",
-        note: "画の終端がスパッと斜めに切れたり跳ねたりする、躍動感あるポップ造形。",
-      },
-      {
-        glyph: "あ",
-        label: "リズムよく弾むポップかな",
-        note: "Dela Gothic One より細身で動きがあり、楽しげでエンタメ感が強い。",
-      },
-      {
-        glyph: "の",
-        label: "勢いのある斜めカットと強弱",
-        note: "テレビのバラエティテロップやライブ告知を思わせる軽快なエネルギー。",
-      },
+      { glyph: "永", label: "元気よく跳ねる角とポップな勢い" },
+      { glyph: "あ", label: "リズムよく弾むバラエティかな" },
+      { glyph: "の", label: "斜めカットと軽快な強弱" },
     ],
     memorizeTip:
-      "Dela Gothic One ほど超極太ではなく「角が元気よく跳ねて躍動感のあるポップ・テロップ書体」なら RocknRoll One。",
+      "Reggae One ほどトゲトゲ鋭利ではなく、テレビテロップのように楽しく跳ねるポップ書体なら RocknRoll One。",
+  },
+  {
+    id: "reggae-one",
+    category: "japanese",
+    mode: "essential",
+    name: "Reggae One",
+    family: "Reggae One",
+    googleSpec: "Reggae+One",
+    classification: "鋭角デザイン書体（レゲエ）",
+    designer: "フォントワークス",
+    year: 2021,
+    weightInfo: "400（単一ウェイト）",
+    usage: "アニメ・スポーツ・音楽ポスター・ゲームタイトルで定番の鋭角書体",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "永", label: "針のように鋭く尖る画の先端" },
+      { glyph: "あ", label: "トゲのようにキレのある鋭角かな" },
+      { glyph: "明", label: "スピード感のあるシャープな造形" },
+    ],
+    memorizeTip:
+      "すべての先端が鋭いトゲのように尖った、アニメ・音楽ポスター定番のシャープなデザイン書体なら Reggae One。",
+  },
+  {
+    id: "hachi-maru-pop",
+    category: "japanese",
+    mode: "essential",
+    name: "Hachi Maru Pop",
+    family: "Hachi Maru Pop",
+    googleSpec: "Hachi+Maru+Pop",
+    classification: "丸文字・ゆるポップ書体（はちまるポップ）",
+    designer: "Noriyuki Takahashi",
+    year: 2021,
+    weightInfo: "400（単一ウェイト）",
+    usage: "80 年代レトロポップ・雑貨・手書き風広告・キャラクター企画",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "あ", label: "80 年代丸文字のころんとした可愛さ" },
+      { glyph: "永", label: "線が均一でゆるく丸い手書き漢字" },
+      { glyph: "の", label: "Kiwi Maru よりぐっと可愛くポップ" },
+    ],
+    memorizeTip:
+      "Kiwi Maru や Zen Kurenaido よりずっと「ころんと可愛い 80 年代風の丸文字・ゆるポップ」なら Hachi Maru Pop。",
+  },
+  {
+    id: "potta-one",
+    category: "japanese",
+    mode: "essential",
+    name: "Potta One",
+    family: "Potta One",
+    googleSpec: "Potta+One",
+    classification: "極太ポップ・ブラシ書体",
+    designer: "Fontdasu",
+    year: 2021,
+    weightInfo: "400（極太単一ウェイト）",
+    usage: "飲食店メニュー・屋台・お祭りポスター・和風ポップ広告",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "永", label: "筆ペンで太く描いたぽってり漢字" },
+      { glyph: "あ", label: "丸く弾む和風ポップな太かな" },
+      { glyph: "の", label: "Dela Gothic より柔らかい手描き太線" },
+    ],
+    memorizeTip:
+      "Dela Gothic One が機械的な極太なのに対し、筆ペンで太く楽しく描いたような「和風ぽってり極太ポップ」なら Potta One。",
+  },
+  {
+    id: "dotgothic16",
+    category: "japanese",
+    mode: "essential",
+    name: "DotGothic16",
+    family: "DotGothic16",
+    googleSpec: "DotGothic16",
+    classification: "ピクセル・ドット書体",
+    designer: "フォントワークス",
+    year: 2021,
+    weightInfo: "400（単一ウェイト）",
+    usage: "レトロゲーム・カルチャーポスター・音楽ジャケット・デジタル演出",
+    previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
+    watchPoints: [
+      { glyph: "永", label: "16×16 ドットで構成されたピクセル画" },
+      { glyph: "あ", label: "斜め線が階段状になるドット曲線" },
+      { glyph: "明", label: "レトロゲーム画面の象徴的な質感" },
+    ],
+    memorizeTip:
+      "ピクセル（ドット絵）で構成された階段状の輪郭が見えたら 100% DotGothic16。",
   },
 ];
 
