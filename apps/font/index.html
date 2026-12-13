@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HGQV18W8NC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HGQV18W8NC');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フォントクイズ | Ryosei Goto</title>
+  <meta name="description" content="ブランドロゴ・雑誌・書籍・広告などで使われる書体の名前を 4 択から当てる全 5 問の学習クイズです。欧文・和文それぞれ 2 モードを用意し、スライダーで字形を観察しながら学べます。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://r67018.com/ui/src/css/tokens.css?v=0.2.0">
+  <link rel="stylesheet" href="https://r67018.com/ui/src/css/base.css?v=0.2.0">
+  <link rel="stylesheet" href="https://r67018.com/ui/src/css/layout.css?v=0.2.0">
+  <link rel="stylesheet" href="https://r67018.com/ui/src/css/components.css?v=0.2.0">
+  <link rel="stylesheet" href="./style.css?v=0.5.0">
+</head>
+<body>
+  <div class="page-container wide">
+    <header class="page-header">
+      <a class="back-link" href="../">← Back</a>
+      <h1 class="page-title">フォントクイズ</h1>
+      <p class="page-subtitle">表示された書体の名前を 4 択から当てる学習ゲーム（全 5 問）。サイズやウェイトを動かしながら、見分けるポイントを覚えられます。</p>
+    </header>
+
+    <!-- 1. スタート画面（言語・モード選択） -->
+    <section id="start-view" class="start-view" aria-label="クイズ設定">
+      <div class="surface start-card">
+        <div class="start-group">
+          <h2 class="start-step-title">1. 書体を選ぶ</h2>
+          <div id="start-categories" class="option-grid" role="radiogroup" aria-label="書体カテゴリ">
+            <button type="button" class="option-card active" role="radio" data-category="latin" aria-checked="true">
+              <span class="option-glyph" aria-hidden="true">Aa</span>
+              <span class="option-body">
+                <span class="option-head">
+                  <span class="option-title">欧文</span>
+                  <span class="option-selected-badge">選択中</span>
+                </span>
+                <span class="option-desc">ブランドロゴ・ファッション誌・書籍・ポスターの名作アルファベット書体</span>
+              </span>
+            </button>
+            <button type="button" class="option-card" role="radio" data-category="japanese" aria-checked="false">
+              <span class="option-glyph" aria-hidden="true">あ</span>
+              <span class="option-body">
+                <span class="option-head">
+                  <span class="option-title">和文</span>
+                  <span class="option-selected-badge">選択中</span>
+                </span>
+                <span class="option-desc">企業ブランド・装丁・広告・看板・日常で出会う代表的な日本語書体</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-group">
+          <h2 class="start-step-title">2. モードを選ぶ</h2>
+          <div id="start-modes" class="option-grid" role="radiogroup" aria-label="出題モード">
+            <button type="button" class="option-card active" role="radio" data-mode="famous" aria-checked="true">
+              <span class="option-body">
+                <span class="option-head">
+                  <span class="option-title">超有名なフォント</span>
+                  <span class="option-selected-badge">選択中</span>
+                </span>
+                <span id="mode-desc-famous" class="option-desc">世界的なブランドロゴ・ファッション誌・書籍・ポスターで誰もが一度は目にする絶対定番。</span>
+                <span id="mode-count-famous" class="option-count meta-mono">10 書体からランダム 5 問</span>
+              </span>
+            </button>
+            <button type="button" class="option-card" role="radio" data-mode="essential" aria-checked="false">
+              <span class="option-body">
+                <span class="option-head">
+                  <span class="option-title">知っておきたいフォント</span>
+                  <span class="option-selected-badge">選択中</span>
+                </span>
+                <span id="mode-desc-essential" class="option-desc">映画ポスター・装丁・広告・ブランディングなど、デザインの現場で押さえておきたい名書体。</span>
+                <span id="mode-count-essential" class="option-count meta-mono">10 書体からランダム 5 問</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <p id="start-summary" class="start-summary meta-mono">欧文 · 超有名なフォント（全 5 問 / 4 択）</p>
+          <button type="button" id="start-btn" class="btn btn-primary start-btn">クイズを始める →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. クイズ中のツールバー -->
+    <div id="quiz-toolbar" class="toolbar hidden">
+      <div class="toolbar-left">
+        <button type="button" id="back-to-start-btn" class="btn btn-sm btn-pill">← モード選択</button>
+        <span id="active-category-chip" class="chip accent">欧文</span>
+        <span id="active-mode-chip" class="chip">超有名なフォント</span>
+      </div>
+
+      <div class="status-bar" aria-live="polite">
+        <span id="question-counter" class="meta-mono status-count">Q 1 / 5</span>
+        <div id="progress-pips" class="progress-pips" aria-label="進捗"></div>
+        <span id="score-counter" class="meta-mono status-score">正解 0</span>
+        <button type="button" id="restart-btn" class="btn btn-sm btn-pill">やり直す</button>
+      </div>
+    </div>
+
+    <!-- 3. クイズ画面 -->
+    <main id="quiz-view" class="quiz-view hidden">
+      <div class="stage">
+        <section class="surface specimen-card" aria-label="書体プレビュー">
+          <div class="specimen-toolbar">
+            <div id="preset-tabs" class="view-tabs" role="tablist" aria-label="サンプル文章">
+              <button type="button" class="view-tab active" role="tab" data-tab="pangram" aria-selected="true">短文</button>
+              <button type="button" class="view-tab" role="tab" data-tab="chars" aria-selected="false">特徴文字</button>
+              <button type="button" class="view-tab" role="tab" data-tab="paragraph" aria-selected="false">長文</button>
+            </div>
+
+            <button type="button" id="italic-toggle" class="btn btn-sm surface-btn" aria-pressed="false">Italic</button>
+          </div>
+
+          <div class="specimen-canvas">
+            <p id="specimen-loading" class="specimen-loading hidden">書体を読み込み中...</p>
+            <p id="specimen-text" class="specimen-text"></p>
+          </div>
+
+          <div class="specimen-editor">
+            <input
+              id="custom-text"
+              class="text-input specimen-input"
+              type="text"
+              maxlength="160"
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="サンプル文字を編集"
+              placeholder="任意の文字を入力して書体を確認できます..."
+            >
+          </div>
+        </section>
+
+        <aside class="surface controls" aria-label="可変パラメーター">
+          <div class="controls-head">
+            <h2 class="controls-title">可変パラメーター</h2>
+            <button type="button" class="btn btn-sm btn-pill surface-btn" id="reset-params">リセット</button>
+          </div>
+
+          <div class="range-field">
+            <div class="range-header">
+              <label for="param-size">サイズ</label>
+              <span class="range-meta"><span id="param-size-val">42px</span></span>
+            </div>
+            <input id="param-size" class="range-input" type="range" min="20" max="84" step="1" value="42" aria-label="サイズ">
+          </div>
+
+          <div class="range-field">
+            <div class="range-header">
+              <label for="param-weight">ウェイト</label>
+              <span class="range-meta"><span id="param-weight-val">400</span></span>
+            </div>
+            <input id="param-weight" class="range-input" type="range" min="100" max="900" step="10" value="400" aria-label="ウェイト">
+          </div>
+
+          <div class="range-field">
+            <div class="range-header">
+              <label for="param-tracking">字間</label>
+              <span class="range-meta"><span id="param-tracking-val">0.00em</span></span>
+            </div>
+            <input id="param-tracking" class="range-input" type="range" min="-6" max="24" step="1" value="0" aria-label="字間">
+          </div>
+
+          <div class="range-field">
+            <div class="range-header">
+              <label for="param-leading">行間</label>
+              <span class="range-meta"><span id="param-leading-val">1.45</span></span>
+            </div>
+            <input id="param-leading" class="range-input" type="range" min="100" max="200" step="5" value="145" aria-label="行間">
+          </div>
+        </aside>
+      </div>
+
+      <section class="choices-section" aria-label="書体の選択肢">
+        <div id="choices" class="choices" role="group" aria-label="4 択の選択肢"></div>
+      </section>
+
+      <section id="feedback" class="surface feedback hidden" aria-live="polite">
+        <div class="feedback-head">
+          <div class="feedback-status">
+            <span id="feedback-badge" class="feedback-badge"></span>
+            <h2 id="feedback-title" class="feedback-title"></h2>
+          </div>
+          <button type="button" id="next-btn" class="btn btn-primary">
+            <span id="next-btn-label">次の問題へ →</span>
+            <span class="kbd next-kbd">Enter</span>
+          </button>
+        </div>
+
+        <div id="feedback-chips" class="chip-row feedback-chips"></div>
+        <p id="feedback-usage" class="feedback-usage"></p>
+        <p id="feedback-desc" class="feedback-desc"></p>
+
+        <div class="study-section">
+          <p class="study-heading">ここを見る — 見分けポイント</p>
+          <ul id="study-glyphs" class="glyph-grid" aria-label="注目文字と見分け方"></ul>
+        </div>
+
+        <div class="memorize-box">
+          <span class="memorize-label">次回当てるコツ</span>
+          <p id="memorize-tip" class="memorize-tip"></p>
+        </div>
+
+        <div id="compare-wrap" class="compare-wrap hidden">
+          <p class="compare-heading">見比べプレビュー（上のスライダーと連動）</p>
+          <div class="compare-grid">
+            <div class="compare-card is-answer">
+              <div class="compare-card-head">
+                <span class="status-badge success">正解</span>
+                <span id="compare-answer-name" class="compare-font-name"></span>
+              </div>
+              <div class="compare-sample-box">
+                <p id="compare-answer-sample" class="compare-sample"></p>
+              </div>
+            </div>
+            <div class="compare-card is-selected">
+              <div class="compare-card-head">
+                <span class="status-badge danger">あなたの回答</span>
+                <span id="compare-selected-name" class="compare-font-name"></span>
+              </div>
+              <div class="compare-sample-box">
+                <p id="compare-selected-sample" class="compare-sample"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. 結果画面 -->
+    <section id="result-view" class="result-view hidden" aria-live="polite">
+      <div class="surface result-summary">
+        <div class="result-summary-main">
+          <div class="result-eyebrow">
+            <span class="chip accent" id="result-category-chip">欧文</span>
+            <span class="chip" id="result-mode-chip">超有名なフォント</span>
+            <span class="meta-mono result-rate" id="result-rate">0%</span>
+          </div>
+          <p class="result-score-line">
+            <span id="result-score" class="result-score">0</span>
+            <span id="result-total" class="result-total">/ 5 正解</span>
+          </p>
+          <p id="result-message" class="result-message"></p>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="play-again-btn" class="btn btn-primary">もう 5 問挑戦する</button>
+          <button type="button" id="back-to-modes-btn" class="btn surface-btn">モードを選び直す</button>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <h2 class="section-title">今回の 5 問をふりかえる</h2>
+        <ol id="review-list" class="review-list"></ol>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js?v=0.5.0"></script>
+</body>
+</html>
