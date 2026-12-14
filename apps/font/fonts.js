@@ -77,12 +77,12 @@ export const FONTS = [
     usage: "洋書・小説の本文、Apple の昔の広告、高級時計ブランド系",
     previewText: "Classic Renaissance — Aa Ee Gg Qq",
     watchPoints: [
-      { glyph: "e", label: "横棒が高く、目（上の小さなすき間）が狭い" },
+      { glyph: "e", label: "横棒が高く、アイ（e の上の小さなすき間）が狭い" },
       { glyph: "a", label: "エックスハイト（小文字の高さ）が低めで優しい丸み" },
       { glyph: "Q", label: "テール（下のしっぽ）が右下に長く伸びている" },
     ],
     memorizeTip:
-      "洋書や小説の定番オールドスタイル（古典的な飾り付き文字）。エックスハイト（小文字の高さ）が低めで、「e」の目（上のすき間）が小さく、「Q」のテール（しっぽ）が長く伸びていたら EB Garamond。",
+      "洋書や小説の定番オールドスタイル（古典的な飾り付き文字）。エックスハイト（小文字の高さ）が低めで、「e」のアイ（上のすき間）が小さく、「Q」のテール（しっぽ）が長く伸びていたら EB Garamond。",
   },
   {
     id: "bodoni-moda",
@@ -226,12 +226,12 @@ export const FONTS = [
     usage: "アパレル・ブランドロゴ・イベントポスター・街の看板",
     previewText: "Brand & Signage — Aa Gg Mm Ww",
     watchPoints: [
-      { glyph: "G", label: "右側にまっすぐ横棒（あご）がはっきり突き出ている" },
+      { glyph: "G", label: "バー（右側の水平の横棒）がはっきり伸びている" },
       { glyph: "M", label: "横幅が広く、頂点がツンと尖っている" },
-      { glyph: "a", label: "二層（上に屋根がある形）で、一層（屋根なし）の Poppins と区別できる" },
+      { glyph: "a", label: "ダブルストーリー（上に屋根がある 2 階建て）で、Poppins と区別できる" },
     ],
     memorizeTip:
-      "街の看板やロゴでよく見る幅広のジオメトリック（幾何学系サンセリフ）。Poppins とは「a が二層（屋根あり）か一層（屋根なし）か」で見分けられ、M・W が尖っていたら Montserrat。",
+      "街の看板やロゴでよく見る幅広のジオメトリック（幾何学系サンセリフ）。Poppins とは「a がダブルストーリー（屋根あり）かシングルストーリー（屋根なし）か」で見分けられ、M・W が尖っていたら Montserrat。",
   },
   {
     id: "poppins",
@@ -248,12 +248,12 @@ export const FONTS = [
     usage: "モダンなブランドロゴ・商品パッケージ・広告・アプリ",
     previewText: "Pure Geometric — Aa Bb Oo Gg",
     watchPoints: [
-      { glyph: "a", label: "一層（上に屋根がなく丸と縦棒だけ）のシンプルな形" },
+      { glyph: "a", label: "シングルストーリー（上に屋根がなく丸と縦棒だけ）のシンプルな形" },
       { glyph: "o", label: "コンパスで描いたような完全な真円" },
-      { glyph: "g", label: "一層（丸の下にフックが 1 本付いた形）でスッキリしている" },
+      { glyph: "g", label: "シングルストーリー（丸の下にフック 1 本）でスッキリしている" },
     ],
     memorizeTip:
-      "まず小文字の「a」を見るのが一番かんたん。一層（屋根なしで丸＋棒だけ）の「a」と真円の「o」のジオメトリック（幾何学系）なら迷わず Poppins。",
+      "まず小文字の「a」を見るのが一番かんたん。シングルストーリー（屋根なしで丸＋棒だけ）の「a」と真円の「o」のジオメトリック（幾何学系）なら迷わず Poppins。",
   },
   {
     id: "roboto",
@@ -270,11 +270,11 @@ export const FONTS = [
     previewText: "Everyday Modern — Aa Gg Rr 0123",
     watchPoints: [
       { glyph: "R", label: "レッグ（右下の脚）が曲がらずまっすぐ斜めに伸びている" },
-      { glyph: "g", label: "二層（上下に 2 つの丸が重なったメガネ型）で下ループが閉じている" },
-      { glyph: "a", label: "二層（屋根あり）で、横幅が少しすっきり締まっている" },
+      { glyph: "g", label: "ダブルストーリー（2 階建てのメガネ型）で下ループが閉じている" },
+      { glyph: "a", label: "ダブルストーリー（屋根あり）で、横幅が少しすっきり締まっている" },
     ],
     memorizeTip:
-      "スマホや YouTube で毎日見るネオグロテスク（現代定番のサンセリフ）。二層（メガネ型）の「g」＋まっすぐ斜めの「R」の脚なら Roboto。",
+      "スマホや YouTube で毎日見るネオグロテスク（現代定番のサンセリフ）。ダブルストーリー（2 階建てのメガネ型）の「g」＋まっすぐ斜めの「R」の脚なら Roboto。",
   },
   {
     id: "open-sans",
@@ -290,12 +290,12 @@ export const FONTS = [
     usage: "企業サイト・広告・パンフレットなど幅広く使われる定番",
     previewText: "Open & Friendly — Aa Ee Gg Rr",
     watchPoints: [
-      { glyph: "g", label: "二層（上下に 2 つの丸が重なったメガネ型）で丸が大きい" },
+      { glyph: "g", label: "ダブルストーリー（2 階建てのメガネ型）で丸が大きい" },
       { glyph: "e", label: "アパーチャー（文字の口のすき間）が大きく開いて明るい" },
       { glyph: "R", label: "Roboto より横幅がゆったりして親しみやすい脚" },
     ],
     memorizeTip:
-      "Roboto と迷ったらアパーチャー（e や c の口の開き）を見る。二層（メガネ型）の「g」で、すき間が大きく開いたヒューマニスト（親しみやすい系）なら Open Sans。",
+      "Roboto と迷ったらアパーチャー（e や c の口の開き）を見る。ダブルストーリー（2 階建てのメガネ型）の「g」で、すき間が大きく開いたヒューマニスト（親しみやすい系）なら Open Sans。",
   },
   {
     id: "lato",
@@ -312,7 +312,7 @@ export const FONTS = [
     previewText: "Warm Structure — Aa Gg Qq Rr",
     watchPoints: [
       { glyph: "Q", label: "テール（しっぽ）が丸の内側から右下へスッと突き抜けている" },
-      { glyph: "g", label: "二層（メガネ型）で、イヤー（右上の小さな耳）が丸っぽい" },
+      { glyph: "g", label: "ダブルストーリー（2 階建てのメガネ型）で、イヤー（右上の耳）が丸っぽい" },
       { glyph: "a", label: "拡大すると線の角にほんのり丸みがあり優しい印象" },
     ],
     memorizeTip:
@@ -333,7 +333,7 @@ export const FONTS = [
     previewText: "Condensed News & Sport — Aa Oo Gg",
     watchPoints: [
       { glyph: "O", label: "コンデンスド（横にギュッと狭い長体）で左右がほぼ垂直" },
-      { glyph: "a", label: "Bebas Neue と違い小文字がちゃんとある（二層の a）" },
+      { glyph: "a", label: "Bebas Neue と違い小文字があり、a はダブルストーリー（屋根あり）" },
       { glyph: "e", label: "カウンター（文字の中の空間）が縦に細長い" },
     ],
     memorizeTip:
@@ -439,7 +439,7 @@ export const FONTS = [
     watchPoints: [
       { glyph: "n", label: "ターミナル（線の先端）がすべて半円みたいに丸まっている" },
       { glyph: "t", label: "クロスバー（横棒）の両端もてっぺんも角がなく丸い" },
-      { glyph: "g", label: "先端が丸い一層（フック 1 本）のやさしい形" },
+      { glyph: "g", label: "先端が丸いシングルストーリー（フック 1 本）のやさしい形" },
     ],
     memorizeTip:
       "迷ったらサイズやウェイト（太さ）を上げてターミナル（線の先端）を見る。角が全部まるいラウンド（丸サンセリフ）なら Nunito。",
@@ -462,12 +462,12 @@ export const FONTS = [
     usage: "Louis Vuitton・Supreme・OMEGA 等で有名な Futura の兄弟系",
     previewText: "Futura Heritage — Aa Gg M N V W",
     watchPoints: [
-      { glyph: "a", label: "一層（上に屋根がなく丸と縦棒だけ）の Futura 風フォルム" },
+      { glyph: "a", label: "シングルストーリー（上に屋根がなく丸と縦棒だけ）の Futura 風フォルム" },
       { glyph: "A", label: "A・M・N・V・W の先端が針のようにツンと尖っている" },
       { glyph: "j", label: "下が曲がらずまっすぐ下に降りて終わる幾何学的な形" },
     ],
     memorizeTip:
-      "高級ブランドで有名な Futura と同じ構造のジオメトリック（幾何学系）。一層（屋根なし）の「a」、鋭く尖る「A・M」、曲がらない「j」なら Jost。",
+      "高級ブランドで有名な Futura と同じ構造のジオメトリック（幾何学系）。シングルストーリー（屋根なし）の「a」、鋭く尖る「A・M」、曲がらない「j」なら Jost。",
   },
   {
     id: "cinzel",
@@ -527,7 +527,7 @@ export const FONTS = [
     watchPoints: [
       { glyph: "O", label: "コントラスト（縦横の太さ差）がくっきり明快" },
       { glyph: "a", label: "Abril Fatface より細身でボールターミナル（丸玉）も引き締まっている" },
-      { glyph: "g", label: "二層（メガネ型）の輪郭がシャープで現代的" },
+      { glyph: "g", label: "ダブルストーリー（2 階建てのメガネ型）の輪郭がシャープで現代的" },
     ],
     memorizeTip:
       "Abril Fatface ほど極太すぎず、Instrument Serif ほど縦に細長くない、ちょうどいいバランスの現代ディスプレイ・セリフ（見出し向け飾り文字）なら DM Serif Display。",
@@ -548,7 +548,7 @@ export const FONTS = [
     watchPoints: [
       { glyph: "O", label: "コンデンスド（横にギュッと細く、背が高くすらっと縦長）" },
       { glyph: "a", label: "他のセリフ体より 1 文字の横幅がかなりスリム" },
-      { glyph: "g", label: "縦長にすっと伸びた都会的な二層（メガネ型）" },
+      { glyph: "g", label: "縦長にすっと伸びた都会的なダブルストーリー（2 階建てのメガネ型）" },
     ],
     memorizeTip:
       "セリフ体（飾り付き文字）の中で一際コンデンスド（横に狭く背が高い縦長）に見える現代ファッション・ギャラリー系なら Instrument Serif。",
@@ -568,7 +568,7 @@ export const FONTS = [
     previewText: "Delicate Luxury — Aa Ee Gg Qq",
     watchPoints: [
       { glyph: "e", label: "線が全体的に細く、エックスハイト（小文字の高さ）が少し低め" },
-      { glyph: "R", label: "セリフ（端の飾り）が鋭く、上下に伸びる部分（アセンダー等）が長い" },
+      { glyph: "R", label: "セリフ（端の飾り）が鋭く、アセンダー・ディセンダー（上下に突き出る部分）が長い" },
       { glyph: "a", label: "Lora や Newsreader より明らかに線が細くて華奢" },
     ],
     memorizeTip:
@@ -590,7 +590,7 @@ export const FONTS = [
     watchPoints: [
       { glyph: "W", label: "真ん中で 2 本の線がバッテン（×）のように交差している" },
       { glyph: "l", label: "小文字の l の足元が右にちょこんと曲がっている" },
-      { glyph: "a", label: "Jost（一層・屋根なし）と違い、二層（上に屋根がある形）" },
+      { glyph: "a", label: "Jost（シングルストーリー・屋根なし）と違い、ダブルストーリー（屋根あり）" },
     ],
     memorizeTip:
       "まず「W / w」を見るだけで一発。真ん中で線が交差する独特の「W」を持つジオメトリック（幾何学系サンセリフ）なら 100% Raleway。",
@@ -652,7 +652,7 @@ export const FONTS = [
     previewText: "Geometric Slab Serif — Aa Hh Rr",
     watchPoints: [
       { glyph: "H", label: "スラブ（線の端に付いた四角いブロック状の太い飾り）が目立つ" },
-      { glyph: "O", label: "低コントラスト（縦線と横線の太さがほぼ同じ）で均一" },
+      { glyph: "O", label: "ローコントラスト（縦線と横線の太さの差が少ない）で均一" },
       { glyph: "a", label: "丸い形に直線的な四角い飾りが合わさっている" },
     ],
     memorizeTip:
@@ -672,12 +672,12 @@ export const FONTS = [
     usage: "雑誌記事・エッセイ・ブランド紹介の文章・書籍",
     previewText: "Contemporary Editorial — Aa Ee Gg",
     watchPoints: [
-      { glyph: "a", label: "ティアドロップ（しずく型に柔らかく膨らんだ先端）がある" },
+      { glyph: "a", label: "ティアドロップ・ターミナル（しずく型に柔らかく膨らんだ先端）がある" },
       { glyph: "g", label: "カリグラフィー（手書きの筆）のような伸びやかで柔らかいカーブ" },
       { glyph: "e", label: "Cormorant より線がしっかり太く本文向き" },
     ],
     memorizeTip:
-      "Newsreader より少しカーブが柔らかく、ティアドロップ（しずく型の先端）と筆の温かみがある現代の本文セリフなら Lora。",
+      "Newsreader より少しカーブが柔らかく、ティアドロップ・ターミナル（しずく型の先端）と筆の温かみがある現代の本文セリフなら Lora。",
   },
   {
     id: "newsreader",
@@ -695,7 +695,7 @@ export const FONTS = [
     previewText: "Long-Form Journalism — Aa Ee Gg",
     watchPoints: [
       { glyph: "e", label: "きっちり引き締まった、新聞の本文らしい形" },
-      { glyph: "g", label: "二層（メガネ型）のバランスが整った落ち着いた形" },
+      { glyph: "g", label: "ダブルストーリー（2 階建てのメガネ型）のバランスが整った落ち着いた形" },
       { glyph: "a", label: "Lora より少しキリッとして直線的な印象" },
     ],
     memorizeTip:
@@ -908,7 +908,7 @@ export const FONTS = [
     usage: "小説・映画ポスター・エッセイ・和モダンな広告",
     previewText: "美しい書体は、言葉の輪郭を整える。永字八法",
     watchPoints: [
-      { glyph: "あ", label: "漢字より少し小さめで丸みのあるオールドかな（昔風のひらがな）" },
+      { glyph: "あ", label: "漢字より少し小さめで丸みのある築地体（明治から伝わる古典明朝）のかな" },
       { glyph: "の", label: "筆の抑揚（線の太細の変化）が柔らかく出る曲線" },
       { glyph: "永", label: "うろこ（横線端の三角飾り）が尖りすぎず活版印刷のように柔らか" },
     ],
@@ -1006,7 +1006,7 @@ export const FONTS = [
     name: "Sawarabi Mincho",
     family: "Sawarabi Mincho",
     googleSpec: "Sawarabi+Mincho",
-    classification: "あっさり明朝体（軽やかで素朴な明朝体）",
+    classification: "明朝体（軽やかで素朴な明朝体）",
     designer: "mshio",
     year: 2016,
     weightInfo: "太さ 400 のみ",

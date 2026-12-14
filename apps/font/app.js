@@ -3,7 +3,7 @@ import {
   MODES,
   getFontsByPool,
   loadFontFace,
-} from "./fonts.js?v=0.10.0";
+} from "./fonts.js?v=0.11.0";
 import {
   TOTAL_QUESTIONS,
   createRound,
